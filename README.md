@@ -1,173 +1,168 @@
 # MetaSwap - 去中心化交易所前端
 
-这是一个基于 Next.js 和 Wagmi 构建的去中心化交易所前端应用，类似于 UniswapV3 的功能。
+这是一个基于 Next.js 和 Wagmi 构建的现代化去中心化交易所前端应用，类似于 Uniswap V3 的功能实现。
 
-## 项目概述
+## 🚀 项目概述
 
-MetaSwap 是一个现代化的 DeFi 交易界面，提供代币交换和流动性池管理功能。项目使用 Tailwind CSS 构建响应式用户界面，集成 RainbowKit 进行钱包连接。
+MetaSwap 是一个功能完整的 DeFi 交易界面，提供代币交换、流动性池管理和持仓管理功能。项目采用现代化技术栈，使用 Ant Design + Tailwind CSS 构建响应式用户界面，集成 RainbowKit 进行多钱包连接支持。
 
-## 功能特性
+## ✨ 核心功能
 
-- 🔄 **代币交换** - 支持不同代币之间的交换
-- 💧 **流动性池** - 流动性池管理功能（即将推出）
-- 🔗 **钱包连接** - 集成 RainbowKit 支持多种钱包
-- 📱 **响应式设计** - 适配桌面端和移动端
-- 🎨 **现代化 UI** - 使用 Tailwind CSS 构建美观界面
+### 🔄 代币交换 (Swap)
 
-## 页面结构
+- **实时价格计算**: 基于 Uniswap V3 算法的精确价格计算
+- **双向交换**: 支持 exactInput 和 exactOutput 两种交换模式
+- **智能路由**: 自动选择最优交易路径和流动性池
+- **实时余额显示**: 动态显示钱包代币余额
+- **交换方向切换**: 一键切换输入输出代币
+- **价格影响保护**: 内置滑点保护机制
 
-### Header 组件 (`src/app/header.tsx`)
+### 💧 流动性池管理 (Pool)
 
-- **布局**: 水平布局，分为三个区域
-  - 左侧: WTFSwap 品牌标识
-  - 中间: 导航菜单 (Swap, Pool)
-  - 右侧: 钱包连接按钮
-- **样式**: 白色背景，底部边框，响应式布局
-- **功能**: 路由导航，活跃状态指示
+- **池子列表展示**: 显示所有可用的流动性池
+- **池子详细信息**: 包含代币对、手续费层级、当前价格、流动性等
+- **添加流动性池**: 支持创建新的流动性池
+- **响应式表格**: 支持分页和横向滚动
+- **实时数据更新**: 自动刷新池子状态
 
-### Swap 页面 (`src/app/swap/swapPage.tsx`)
+### 📊 持仓管理 (Positions)
 
-- **布局**: 居中卡片设计
-  - 交易卡片: 白色背景，圆角阴影
-  - 代币输入框: 灰色背景，支持数量输入
-  - 代币选择器: 圆形图标 + 代币名称 + 下拉箭头
-  - 余额显示: 显示当前余额和 Max 按钮
-  - 交换按钮: 中间的双箭头图标
-  - 执行按钮: 蓝色的 Swap 按钮
-- **功能**:
-  - 钱包连接检查
-  - 代币数量输入
-  - 余额显示
-  - 交换方向切换
+- **我的持仓**: 显示用户在各个池子中的流动性持仓
+- **详细持仓信息**: 包含持仓范围、手续费收益、代币数量等
+- **持仓操作**: 支持移除流动性和收取手续费
+- **添加持仓**: 在现有池子中增加流动性
+- **实时收益计算**: 动态显示手续费收益
 
-### Pool 页面 (`src/app/pool/page.tsx`)
+### 🪙 代币水龙头 (Faucet)
 
-- **布局**: 现代化卡片设计，全屏布局
-  - 页面标题: 大标题 "Pool"
-  - 主要卡片: 白色背景，圆角阴影，包含表格和控制区域
-  - 表格头部: "Pool list" 标题 + 操作按钮区域
-  - 数据表格: 流动性池列表展示
-  - 分页区域: 底部分页控制和统计信息
-- **表格列**:
-  - Token: 代币对信息 (如 ETH/USDC)
-  - Fee tier: 手续费层级标签
-  - Set price range: 价格范围设置
-  - Current price: 当前价格
-  - Liquidity: 流动性数量
-- **功能**:
-  - 钱包连接检查
-  - 流动性池列表展示
-  - My Positions 链接
-  - Add Pool 模态框
-  - 分页功能
-  - 响应式表格滚动
+- **测试代币获取**: 支持 DTA、DTB、DTC 三种测试代币
+- **批量铸造**: 可自定义铸造数量
+- **交易状态跟踪**: 实时显示铸造交易状态
+- **余额更新**: 铸造完成后自动更新余额显示
 
-### Positions 页面 (`src/app/positions/page.tsx`)
+### 🔗 钱包集成
 
-- **布局**: 现代化卡片设计，全屏布局
-  - 页面标题: 大标题 "Positions" + 右侧 "Add" 按钮
-  - 主要卡片: 白色背景，圆角阴影，包含表格和控制区域
-  - 表格头部: "My Positions" 标题
-  - 数据表格: 用户持仓列表展示
-  - 分页区域: 底部居中分页控制
-- **表格列**:
-  - Owner: 持仓拥有者地址
-  - Token 0: 第一个代币地址
-  - Token 1: 第二个代币地址
-  - Index: 持仓索引
-  - Fee: 手续费
-  - Liquidity: 流动性数量
-  - Tick Lower/Upper: 价格区间边界
-  - Tokens Owed 0/1: 待收取代币数量
-  - Fee Growth Inside 0/1: 费用增长指标
-  - Actions: 操作按钮（Remove, Collect）
-- **功能**:
-  - 钱包连接检查
-  - 用户持仓列表展示
-  - Add Position 模态框
-  - 移除和收取操作
-  - 分页功能
-  - 响应式表格滚动
+- **多钱包支持**: 集成 RainbowKit，支持 MetaMask、WalletConnect 等
+- **网络切换**: 支持 Mainnet、Sepolia、Hardhat 本地网络
+- **连接状态管理**: 优雅的连接状态处理和错误提示
+- **交易签名**: 安全的交易签名和确认流程
 
-## 样式系统
+## 🛠 技术栈
 
-### 设计原则
+### 前端框架
 
-- **一致性**: 所有页面使用统一的设计语言
-- **简洁性**: 清晰的层次结构和充足的留白
-- **可访问性**: 良好的色彩对比度和交互反馈
+- **Next.js 14**: React 全栈框架，支持 SSR 和 SSG
+- **React 18**: 最新的 React 特性和 Hooks
+- **TypeScript 5**: 完整的类型安全支持
 
-### 颜色方案
+### 样式系统
 
-- 主背景: `bg-gray-50` (浅灰色)
-- 卡片背景: `bg-white` (白色)
-- 输入框背景: `bg-gray-50` (浅灰色)
-- 主要按钮: `bg-blue-500` (蓝色)
-- 文字颜色: `text-gray-900` (深灰色), `text-gray-500` (中灰色)
+- **Tailwind CSS v4**: 原子化 CSS 框架
+- **Ant Design 5**: 企业级 UI 组件库
+- **响应式设计**: 完美适配桌面端和移动端
 
-### 布局特点
+### 区块链集成
 
-- 响应式设计，支持移动端适配
-- 居中对齐的主要内容区域
-- 一致的圆角设计 (`rounded-xl`, `rounded-2xl`)
-- 统一的阴影效果 (`shadow-lg`)
-- 合理的间距系统 (`p-4`, `p-6`, `mb-4`, `mb-6`)
+- **Wagmi**: 现代化的以太坊 React Hooks 库
+- **Viem**: 轻量级以太坊接口
+- **RainbowKit**: 钱包连接组件库
+- **Uniswap V3 SDK**: 用于价格计算和路由
 
-## 技术栈
+### 开发工具
 
-- **框架**: Next.js 14
-- **样式**: Tailwind CSS v4
-- **区块链**: Wagmi + Viem
-- **钱包**: RainbowKit
-- **语言**: TypeScript
-- **包管理**: pnpm
+- **pnpm**: 高效的包管理器
+- **Wagmi CLI**: 自动生成合约交互代码
+- **PostCSS**: CSS 后处理器
 
-## 开发说明
+## 📁 项目结构
 
-### 安装依赖
-
-```bash
-pnpm install
+```
+MetaSwap-Fe/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── faucet/            # 代币水龙头页面
+│   │   │   └── page.tsx
+│   │   ├── pool/              # 流动性池页面
+│   │   │   └── page.tsx
+│   │   ├── positions/         # 持仓管理页面
+│   │   │   └── page.tsx
+│   │   ├── swap/              # 代币交换页面
+│   │   │   └── swapPage.tsx
+│   │   ├── globals.css        # 全局样式
+│   │   ├── header.tsx         # 头部导航组件
+│   │   ├── layout.tsx         # 根布局
+│   │   ├── page.tsx           # 主页（重定向到 Swap）
+│   │   └── providers.tsx      # 全局提供者配置
+│   ├── components/            # 可复用组件
+│   │   ├── AddPoolModal.tsx   # 添加流动性池模态框
+│   │   ├── AddPositionModal.tsx # 添加持仓模态框
+│   │   └── Balance.tsx        # 余额显示组件
+│   ├── hooks/                 # 自定义 Hooks
+│   │   └── useTokenAddress.ts # 代币地址获取 Hook
+│   ├── utils/                 # 工具函数
+│   │   ├── common.ts          # 通用工具函数
+│   │   └── contracts.ts       # 合约交互函数（自动生成）
+│   └── wagmi.ts              # Wagmi 配置
+├── .env.local                # 环境变量配置
+├── next.config.js            # Next.js 配置
+├── package.json              # 项目依赖
+├── tailwind.config.js        # Tailwind 配置
+├── tsconfig.json             # TypeScript 配置
+└── wagmi.config.ts           # Wagmi CLI 配置
 ```
 
-### 启动开发服务器
+## 🔧 开发指南
+
+### 环境要求
+
+- Node.js 18+
+- pnpm 8+
+- Git
+
+### 环境变量配置
+
+```env
+# WalletConnect 项目 ID（可选）
+NEXT_PUBLIC_WC_PROJECT_ID=your_walletconnect_project_id
+
+# 禁用 Next.js 遥测
+NEXT_TELEMETRY_DISABLED=1
+
+```
+
+### 构建命令
 
 ```bash
+# 开发环境
 pnpm dev
-```
 
-### 构建生产版本
-
-```bash
+# 构建生产版本
 pnpm build
+
+# 启动生产服务器
+pnpm start
+
+# 代码检查
+pnpm lint
+
+# 生成合约交互代码
+pnpm wagmi generate
 ```
 
-## 项目结构
+## 🌐 支持的网络
 
-```
-src/
-├── app/
-│   ├── header.tsx          # 头部导航组件
-│   ├── layout.tsx          # 根布局组件
-│   ├── page.tsx           # 主页 (Swap)
-│   ├── pool/
-│   │   └── page.tsx       # 流动性池页面
-│   ├── swap/
-│   │   └── swapPage.tsx   # 交换页面组件
-│   └── providers.tsx      # 全局提供者
-├── abis/                  # 智能合约 ABI
-└── wagmi.ts              # Wagmi 配置
-```
+- **Ethereum Mainnet**: 以太坊主网
+- **Sepolia Testnet**: 以太坊测试网
+- **Hardhat Local**: 本地开发网络 (http://127.0.0.1:8545)
 
-## 待实现功能
+## 📝 更新日志
 
-- [ ] 代币价格获取
-- [ ] 交易滑点设置
-- [ ] 交易历史记录
-- [ ] 流动性池管理
-- [ ] 多链支持
-- [ ] 暗黑模式
+### v1.0.0
 
-## 贡献指南
-
-欢迎提交 Issue 和 Pull Request 来改进项目！
+- ✅ 完整的代币交换功能
+- ✅ 流动性池管理
+- ✅ 持仓管理系统
+- ✅ 代币水龙头
+- ✅ 多钱包支持
+- ✅ 响应式设计
+- ✅ 完整的错误处理
