@@ -3,9 +3,23 @@
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useState } from "react";
-import { Table, Button, Typography, Card, Space, Tag, Pagination } from "antd";
+import {
+  Table,
+  Button,
+  Typography,
+  Card,
+  Space,
+  Tag,
+  Pagination,
+  message,
+} from "antd";
 import type { TableProps } from "antd";
 import AddPoolModal from "@/components/AddPoolModal";
+import {
+  useReadPoolManagerGetAllPools,
+  useWritePoolManagerCreateAndInitializePoolIfNecessary,
+} from "@/utils/contracts";
+import { getContractAddress } from "@/utils/common";
 import Link from "next/link";
 
 const { Title } = Typography;
@@ -22,16 +36,16 @@ interface PoolData {
 }
 
 // 模拟池子数据
-const poolData: PoolData[] = Array.from({ length: 10 }, (_, index) => ({
-  token0: "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-  token1: "0xEcd0D12E21805803f70de03B72B1C162dB0898d9",
-  index: 0,
-  fee: 3000,
-  tickLower: -100000,
-  tickUpper: 100000,
-  liquidity: BigInt("10001605425487498302164"),
-  sqrtPriceX96: BigInt("7922737261735934252089901697281"),
-}));
+// const poolData: PoolData[] = Array.from({ length: 10 }, (_, index) => ({
+//   token0: "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+//   token1: "0xEcd0D12E21805803f70de03B72B1C162dB0898d9",
+//   index: 0,
+//   fee: 3000,
+//   tickLower: -100000,
+//   tickUpper: 100000,
+//   liquidity: BigInt("10001605425487498302164"),
+//   sqrtPriceX96: BigInt("7922737261735934252089901697281"),
+// }));
 
 const PoolPageTable = () => {
   const { isConnected } = useAccount();
@@ -39,6 +53,13 @@ const PoolPageTable = () => {
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+
+  const { data = [], refetch } = useReadPoolManagerGetAllPools({
+    address: getContractAddress("PoolManager"),
+  });
+
+  const { writeContractAsync } =
+    useWritePoolManagerCreateAndInitializePoolIfNecessary();
 
   const columns: TableProps<PoolData>["columns"] = [
     {
@@ -176,7 +197,7 @@ const PoolPageTable = () => {
           <div className="overflow-x-auto">
             <Table<PoolData>
               columns={columns}
-              dataSource={poolData}
+              dataSource={data}
               pagination={false}
               className="pool-table"
               rowClassName="hover:bg-gray-50 transition-colors duration-150"
@@ -189,7 +210,7 @@ const PoolPageTable = () => {
               <Pagination
                 current={currentPage}
                 pageSize={pageSize}
-                total={poolData.length}
+                total={data.length}
                 showSizeChanger={false}
                 showQuickJumper={false}
                 onChange={(page, size) => {
@@ -212,9 +233,24 @@ const PoolPageTable = () => {
             setOpenAddPoolModal(false);
             try {
               // PoolManager write
+              await writeContractAsync({
+                address: getContractAddress("PoolManager"),
+                args: [
+                  {
+                    token0: createParams.token0,
+                    token1: createParams.token1,
+                    fee: createParams.fee,
+                    tickLower: createParams.tickLower,
+                    tickUpper: createParams.tickUpper,
+                    sqrtPriceX96: createParams.sqrtPriceX96,
+                  },
+                ],
+              });
+              message.success("Create Pool Success If Necessary");
+              refetch();
               // message.success("Create Pool Success If Necessary");
             } catch (error: any) {
-              // message.error(error.message);
+              message.error(error.message);
             } finally {
               setLoading(false);
             }

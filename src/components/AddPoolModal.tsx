@@ -1,4 +1,5 @@
 import { Modal, Form, Input, InputNumber, Select, message } from "antd";
+import { getContractAddress, parsePriceToSqrtPriceX96 } from "@/utils/common";
 
 interface CreatePoolParams {
   token0: `0x${string}`;
@@ -29,7 +30,7 @@ export default function AddPoolModal(props: AddPoolModalProps) {
         form.validateFields().then((values) => {
           onCreatePool({
             ...values,
-            sqrtPriceX96: 1, //todo
+            sqrtPriceX96: parsePriceToSqrtPriceX96(values.price),
           });
         });
       }}
@@ -38,8 +39,8 @@ export default function AddPoolModal(props: AddPoolModalProps) {
         layout="vertical"
         form={form}
         initialValues={{
-          token0: "0x0000000000000000000000000000000000000000",
-          token1: "0x1111111111111111111111111111111111111111",
+          token0: getContractAddress("DebugTokenA"),
+          token1: getContractAddress("DebugTokenB"),
           fee: 3000,
           tickLower: -887272,
           tickUpper: 887272,
@@ -65,7 +66,11 @@ export default function AddPoolModal(props: AddPoolModalProps) {
         <Form.Item required label="Tick Upper" name="tickUpper">
           <InputNumber />
         </Form.Item>
-        <Form.Item required label="Init Price(token1/token0)" name="price">
+        <Form.Item
+          required
+          label="Init Price(token1/token0)  [sqrtPriceX96 = sqrt(price) × 2^96]"
+          name="price"
+        >
           <InputNumber min={0.000001} max={1000000} />
         </Form.Item>
       </Form>

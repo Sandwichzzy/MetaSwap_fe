@@ -13,7 +13,7 @@ export const getContractAddress = (
     | "SwapRouter"
     | "PositionManager"
 ): `0x${string}` => {
-  const isProd = process.env.NODE_ENV === "production";
+  const isProd = process.env.NODE_ENV === "development";
   if (contract === "DebugTokenA") {
     return isProd
       ? "0x1f98334EEA98Dec3076fe9cD076B69c97137d418"

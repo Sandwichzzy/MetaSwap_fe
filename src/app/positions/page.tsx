@@ -14,11 +14,13 @@ import {
 } from "antd";
 import type { TableProps } from "antd";
 import AddPositionModal from "@/components/AddPositionModal";
+import { useReadPositionManagerGetAllPositions } from "@/utils/contracts";
+import { getContractAddress } from "@/utils/common";
 
 const { Title } = Typography;
 
 interface PositionData {
-  key: string;
+  id: bigint;
   owner: string;
   token0: string;
   token1: string;
@@ -33,28 +35,16 @@ interface PositionData {
   feeGrowthInside1LastX128: bigint;
 }
 
-const positionData: PositionData[] = Array.from({ length: 5 }, (_, index) => ({
-  key: `position-${index}`,
-  owner: "0x1234567890abcdef1234567890abcdef12345678",
-  token0: "0x1234567890abcdef1234567890abcdef12345678",
-  token1: "0x1234567890abcdef1234567890abcdef12345678",
-  index: 0,
-  fee: 3000,
-  liquidity: BigInt(1234560000000),
-  tickLower: -123456,
-  tickUpper: 123456,
-  tokensOwed0: BigInt(123456),
-  tokensOwed1: BigInt(654321),
-  feeGrowthInside0LastX128: BigInt(123456),
-  feeGrowthInside1LastX128: BigInt(654321),
-}));
-
 const PositionsPageTable = () => {
   const { isConnected } = useAccount();
   const [openAddPositionModal, setOpenAddPositionModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+
+  const { data = [], refetch } = useReadPositionManagerGetAllPositions({
+    address: getContractAddress("PositionManager"),
+  });
 
   const columns: TableProps<PositionData>["columns"] = [
     {
@@ -241,7 +231,7 @@ const PositionsPageTable = () => {
           <div className="overflow-x-auto">
             <Table<PositionData>
               columns={columns}
-              dataSource={positionData}
+              dataSource={data}
               pagination={false}
               className="positions-table"
               rowClassName="hover:bg-gray-50 transition-colors duration-150"
@@ -255,7 +245,7 @@ const PositionsPageTable = () => {
               <Pagination
                 current={currentPage}
                 pageSize={pageSize}
-                total={positionData.length}
+                total={data.length}
                 showSizeChanger={false}
                 showQuickJumper={false}
                 onChange={(page, size) => {

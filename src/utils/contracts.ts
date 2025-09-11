@@ -3,7 +3,7 @@ import {
   createUseWriteContract,
   createUseSimulateContract,
   createUseWatchContractEvent,
-} from 'wagmi/codegen'
+} from "wagmi/codegen";
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // DebugToken
@@ -11,178 +11,178 @@ import {
 
 export const debugTokenAbi = [
   {
-    type: 'constructor',
+    type: "constructor",
     inputs: [
-      { name: 'name', internalType: 'string', type: 'string' },
-      { name: 'symbol', internalType: 'string', type: 'string' },
+      { name: "name", internalType: "string", type: "string" },
+      { name: "symbol", internalType: "string", type: "string" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'allowance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "allowance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientAllowance',
+    name: "ERC20InsufficientAllowance",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'balance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "balance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientBalance',
+    name: "ERC20InsufficientBalance",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'spender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSpender',
+    type: "error",
+    inputs: [{ name: "spender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSpender",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'spender',
-        internalType: 'address',
-        type: 'address',
+        name: "spender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'spender', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "spender", internalType: "address", type: "address" },
     ],
-    name: 'allowance',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "allowance",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "approve",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'decimals',
-    outputs: [{ name: '', internalType: 'uint8', type: 'uint8' }],
-    stateMutability: 'view',
+    name: "decimals",
+    outputs: [{ name: "", internalType: "uint8", type: "uint8" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'quantity', internalType: 'uint256', type: 'uint256' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "quantity", internalType: "uint256", type: "uint256" },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [],
-    stateMutability: 'payable',
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'totalSupply',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "totalSupply",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transfer',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transfer",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transferFrom",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ERC165
@@ -190,13 +190,13 @@ export const debugTokenAbi = [
 
 export const erc165Abi = [
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ERC20
@@ -204,160 +204,160 @@ export const erc165Abi = [
 
 export const erc20Abi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'allowance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "allowance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientAllowance',
+    name: "ERC20InsufficientAllowance",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'balance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "balance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientBalance',
+    name: "ERC20InsufficientBalance",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'spender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSpender',
+    type: "error",
+    inputs: [{ name: "spender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSpender",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'spender',
-        internalType: 'address',
-        type: 'address',
+        name: "spender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'spender', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "spender", internalType: "address", type: "address" },
     ],
-    name: 'allowance',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "allowance",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "approve",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'decimals',
-    outputs: [{ name: '', internalType: 'uint8', type: 'uint8' }],
-    stateMutability: 'view',
+    name: "decimals",
+    outputs: [{ name: "", internalType: "uint8", type: "uint8" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'totalSupply',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "totalSupply",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transfer',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transfer",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transferFrom",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ERC721
@@ -365,226 +365,226 @@ export const erc20Abi = [
 
 export const erc721Abi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'owner', internalType: 'address', type: 'address' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "owner", internalType: "address", type: "address" },
     ],
-    name: 'ERC721IncorrectOwner',
+    name: "ERC721IncorrectOwner",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC721InsufficientApproval',
+    name: "ERC721InsufficientApproval",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOperator',
+    type: "error",
+    inputs: [{ name: "operator", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOperator",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC721InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ERC721NonexistentToken',
+    type: "error",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ERC721NonexistentToken",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'tokenURI',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "tokenURI",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Factory
@@ -592,94 +592,94 @@ export const erc721Abi = [
 
 export const factoryAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'token0',
-        internalType: 'address',
-        type: 'address',
+        name: "token0",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'token1',
-        internalType: 'address',
-        type: 'address',
+        name: "token1",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
-      { name: 'index', internalType: 'uint32', type: 'uint32', indexed: false },
+      { name: "index", internalType: "uint32", type: "uint32", indexed: false },
       {
-        name: 'tickLower',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickLower",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
       {
-        name: 'tickUpper',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickUpper",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
-      { name: 'fee', internalType: 'uint24', type: 'uint24', indexed: false },
+      { name: "fee", internalType: "uint24", type: "uint24", indexed: false },
       {
-        name: 'pool',
-        internalType: 'address',
-        type: 'address',
+        name: "pool",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
     ],
-    name: 'PoolCreated',
+    name: "PoolCreated",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    name: 'createPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'nonpayable',
+    name: "createPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'index', internalType: 'uint32', type: 'uint32' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "index", internalType: "uint32", type: "uint32" },
     ],
-    name: 'getPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "getPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'parameters',
+    name: "parameters",
     outputs: [
-      { name: 'factory', internalType: 'address', type: 'address' },
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "factory", internalType: "address", type: "address" },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: '', internalType: 'address', type: 'address' },
-      { name: '', internalType: 'address', type: 'address' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
+      { name: "", internalType: "address", type: "address" },
+      { name: "", internalType: "address", type: "address" },
+      { name: "", internalType: "uint256", type: "uint256" },
     ],
-    name: 'pools',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "pools",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC1155Errors
@@ -687,52 +687,52 @@ export const factoryAbi = [
 
 export const ierc1155ErrorsAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'balance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "balance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC1155InsufficientBalance',
+    name: "ERC1155InsufficientBalance",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC1155InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC1155InvalidApprover",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'idsLength', internalType: 'uint256', type: 'uint256' },
-      { name: 'valuesLength', internalType: 'uint256', type: 'uint256' },
+      { name: "idsLength", internalType: "uint256", type: "uint256" },
+      { name: "valuesLength", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC1155InvalidArrayLength',
+    name: "ERC1155InvalidArrayLength",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    name: 'ERC1155InvalidOperator',
+    type: "error",
+    inputs: [{ name: "operator", internalType: "address", type: "address" }],
+    name: "ERC1155InvalidOperator",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC1155InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC1155InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC1155InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC1155InvalidSender",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'owner', internalType: 'address', type: 'address' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "owner", internalType: "address", type: "address" },
     ],
-    name: 'ERC1155MissingApprovalForAll',
+    name: "ERC1155MissingApprovalForAll",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC165
@@ -740,13 +740,13 @@ export const ierc1155ErrorsAbi = [
 
 export const ierc165Abi = [
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC20
@@ -754,101 +754,101 @@ export const ierc165Abi = [
 
 export const ierc20Abi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'spender',
-        internalType: 'address',
-        type: 'address',
+        name: "spender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'spender', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "spender", internalType: "address", type: "address" },
     ],
-    name: 'allowance',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "allowance",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "approve",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'totalSupply',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "totalSupply",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transfer',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transfer",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transferFrom",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC20Errors
@@ -856,44 +856,44 @@ export const ierc20Abi = [
 
 export const ierc20ErrorsAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'allowance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "allowance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientAllowance',
+    name: "ERC20InsufficientAllowance",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'balance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "balance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientBalance',
+    name: "ERC20InsufficientBalance",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'spender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSpender',
+    type: "error",
+    inputs: [{ name: "spender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSpender",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC20Metadata
@@ -901,122 +901,122 @@ export const ierc20ErrorsAbi = [
 
 export const ierc20MetadataAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'spender',
-        internalType: 'address',
-        type: 'address',
+        name: "spender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'spender', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "spender", internalType: "address", type: "address" },
     ],
-    name: 'allowance',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "allowance",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "approve",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'decimals',
-    outputs: [{ name: '', internalType: 'uint8', type: 'uint8' }],
-    stateMutability: 'view',
+    name: "decimals",
+    outputs: [{ name: "", internalType: "uint8", type: "uint8" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'totalSupply',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "totalSupply",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transfer',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transfer",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transferFrom",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC721
@@ -1024,158 +1024,158 @@ export const ierc20MetadataAbi = [
 
 export const ierc721Abi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: 'balance', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "balance", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "operator", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "owner", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC721Errors
@@ -1183,53 +1183,53 @@ export const ierc721Abi = [
 
 export const ierc721ErrorsAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'owner', internalType: 'address', type: 'address' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "owner", internalType: "address", type: "address" },
     ],
-    name: 'ERC721IncorrectOwner',
+    name: "ERC721IncorrectOwner",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC721InsufficientApproval',
+    name: "ERC721InsufficientApproval",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOperator',
+    type: "error",
+    inputs: [{ name: "operator", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOperator",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC721InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ERC721NonexistentToken',
+    type: "error",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ERC721NonexistentToken",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC721Metadata
@@ -1237,179 +1237,179 @@ export const ierc721ErrorsAbi = [
 
 export const ierc721MetadataAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: 'balance', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "balance", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "operator", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "owner", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'tokenURI',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "tokenURI",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IERC721Receiver
@@ -1417,18 +1417,18 @@ export const ierc721MetadataAbi = [
 
 export const ierc721ReceiverAbi = [
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'onERC721Received',
-    outputs: [{ name: '', internalType: 'bytes4', type: 'bytes4' }],
-    stateMutability: 'nonpayable',
+    name: "onERC721Received",
+    outputs: [{ name: "", internalType: "bytes4", type: "bytes4" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IFactory
@@ -1436,83 +1436,83 @@ export const ierc721ReceiverAbi = [
 
 export const iFactoryAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'token0',
-        internalType: 'address',
-        type: 'address',
+        name: "token0",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'token1',
-        internalType: 'address',
-        type: 'address',
+        name: "token1",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
-      { name: 'index', internalType: 'uint32', type: 'uint32', indexed: false },
+      { name: "index", internalType: "uint32", type: "uint32", indexed: false },
       {
-        name: 'tickLower',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickLower",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
       {
-        name: 'tickUpper',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickUpper",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
-      { name: 'fee', internalType: 'uint24', type: 'uint24', indexed: false },
+      { name: "fee", internalType: "uint24", type: "uint24", indexed: false },
       {
-        name: 'pool',
-        internalType: 'address',
-        type: 'address',
+        name: "pool",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
     ],
-    name: 'PoolCreated',
+    name: "PoolCreated",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    name: 'createPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'nonpayable',
+    name: "createPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'index', internalType: 'uint32', type: 'uint32' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "index", internalType: "uint32", type: "uint32" },
     ],
-    name: 'getPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "getPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'parameters',
+    name: "parameters",
     outputs: [
-      { name: 'factory', internalType: 'address', type: 'address' },
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "factory", internalType: "address", type: "address" },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IMintCallback
@@ -1520,17 +1520,17 @@ export const iFactoryAbi = [
 
 export const iMintCallbackAbi = [
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Owed", internalType: "uint256", type: "uint256" },
+      { name: "amount1Owed", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mintCallback',
+    name: "mintCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IPool
@@ -1538,310 +1538,310 @@ export const iMintCallbackAbi = [
 
 export const iPoolAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "amount",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Burn',
+    name: "Burn",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'recipient',
-        internalType: 'address',
-        type: 'address',
+        name: "recipient",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Collect',
+    name: "Collect",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "amount",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Mint',
+    name: "Mint",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'recipient',
-        internalType: 'address',
-        type: 'address',
+        name: "recipient",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount0',
-        internalType: 'int256',
-        type: 'int256',
+        name: "amount0",
+        internalType: "int256",
+        type: "int256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'int256',
-        type: 'int256',
+        name: "amount1",
+        internalType: "int256",
+        type: "int256",
         indexed: false,
       },
       {
-        name: 'sqrtPriceX96',
-        internalType: 'uint160',
-        type: 'uint160',
+        name: "sqrtPriceX96",
+        internalType: "uint160",
+        type: "uint160",
         indexed: false,
       },
       {
-        name: 'liquidity',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "liquidity",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
-      { name: 'tick', internalType: 'int24', type: 'int24', indexed: false },
+      { name: "tick", internalType: "int24", type: "int24", indexed: false },
     ],
-    name: 'Swap',
+    name: "Swap",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'amount', internalType: 'uint128', type: 'uint128' }],
-    name: 'burn',
+    type: "function",
+    inputs: [{ name: "amount", internalType: "uint128", type: "uint128" }],
+    name: "burn",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'amount0Requested', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount1Requested', internalType: 'uint128', type: 'uint128' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "amount0Requested", internalType: "uint128", type: "uint128" },
+      { name: "amount1Requested", internalType: "uint128", type: "uint128" },
     ],
-    name: 'collect',
+    name: "collect",
     outputs: [
-      { name: 'amount0', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount1', internalType: 'uint128', type: 'uint128' },
+      { name: "amount0", internalType: "uint128", type: "uint128" },
+      { name: "amount1", internalType: "uint128", type: "uint128" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'factory',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "factory",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'fee',
-    outputs: [{ name: '', internalType: 'uint24', type: 'uint24' }],
-    stateMutability: 'view',
+    name: "fee",
+    outputs: [{ name: "", internalType: "uint24", type: "uint24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'feeGrowthGlobal0X128',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "feeGrowthGlobal0X128",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'feeGrowthGlobal1X128',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "feeGrowthGlobal1X128",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'getPosition',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "getPosition",
     outputs: [
-      { name: '_liquidity', internalType: 'uint128', type: 'uint128' },
+      { name: "_liquidity", internalType: "uint128", type: "uint128" },
       {
-        name: 'feeGrowthInside0LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside0LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
       {
-        name: 'feeGrowthInside1LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside1LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
-      { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-      { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+      { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+      { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
+      { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
     ],
-    name: 'initialize',
+    name: "initialize",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'liquidity',
-    outputs: [{ name: '', internalType: 'uint128', type: 'uint128' }],
-    stateMutability: 'view',
+    name: "liquidity",
+    outputs: [{ name: "", internalType: "uint128", type: "uint128" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipent', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint128', type: 'uint128' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "recipent", internalType: "address", type: "address" },
+      { name: "amount", internalType: "uint128", type: "uint128" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'sqrtPriceX96',
-    outputs: [{ name: '', internalType: 'uint160', type: 'uint160' }],
-    stateMutability: 'view',
+    name: "sqrtPriceX96",
+    outputs: [{ name: "", internalType: "uint160", type: "uint160" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'zeroForOne', internalType: 'bool', type: 'bool' },
-      { name: 'amountSpecified', internalType: 'int256', type: 'int256' },
-      { name: 'sqrtPriceLimitX96', internalType: 'uint160', type: 'uint160' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "zeroForOne", internalType: "bool", type: "bool" },
+      { name: "amountSpecified", internalType: "int256", type: "int256" },
+      { name: "sqrtPriceLimitX96", internalType: "uint160", type: "uint160" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swap',
+    name: "swap",
     outputs: [
-      { name: 'amount0', internalType: 'int256', type: 'int256' },
-      { name: 'amount1', internalType: 'int256', type: 'int256' },
+      { name: "amount0", internalType: "int256", type: "int256" },
+      { name: "amount1", internalType: "int256", type: "int256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tick',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tick",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tickLower',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tickLower",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tickUpper',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tickUpper",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'token0',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "token0",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'token1',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "token1",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IPoolManager
@@ -1849,147 +1849,147 @@ export const iPoolAbi = [
 
 export const iPoolManagerAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'token0',
-        internalType: 'address',
-        type: 'address',
+        name: "token0",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'token1',
-        internalType: 'address',
-        type: 'address',
+        name: "token1",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
-      { name: 'index', internalType: 'uint32', type: 'uint32', indexed: false },
+      { name: "index", internalType: "uint32", type: "uint32", indexed: false },
       {
-        name: 'tickLower',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickLower",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
       {
-        name: 'tickUpper',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickUpper",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
-      { name: 'fee', internalType: 'uint24', type: 'uint24', indexed: false },
+      { name: "fee", internalType: "uint24", type: "uint24", indexed: false },
       {
-        name: 'pool',
-        internalType: 'address',
-        type: 'address',
+        name: "pool",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
     ],
-    name: 'PoolCreated',
+    name: "PoolCreated",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct IPoolManager.CreateAndInitializeParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct IPoolManager.CreateAndInitializeParams",
+        type: "tuple",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
         ],
       },
     ],
-    name: 'createAndInitializePoolIfNecessary',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'payable',
+    name: "createAndInitializePoolIfNecessary",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    name: 'createPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'nonpayable',
+    name: "createPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getAllPools',
+    name: "getAllPools",
     outputs: [
       {
-        name: 'poolsInfo',
-        internalType: 'struct IPoolManager.PoolInfo[]',
-        type: 'tuple[]',
+        name: "poolsInfo",
+        internalType: "struct IPoolManager.PoolInfo[]",
+        type: "tuple[]",
         components: [
-          { name: 'pool', internalType: 'address', type: 'address' },
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'feeProtocol', internalType: 'uint8', type: 'uint8' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'tick', internalType: 'int24', type: 'int24' },
-          { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
-          { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
+          { name: "pool", internalType: "address", type: "address" },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "feeProtocol", internalType: "uint8", type: "uint8" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "tick", internalType: "int24", type: "int24" },
+          { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
+          { name: "liquidity", internalType: "uint128", type: "uint128" },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getPairs',
+    name: "getPairs",
     outputs: [
       {
-        name: '',
-        internalType: 'struct IPoolManager.Pair[]',
-        type: 'tuple[]',
+        name: "",
+        internalType: "struct IPoolManager.Pair[]",
+        type: "tuple[]",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'index', internalType: 'uint32', type: 'uint32' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "index", internalType: "uint32", type: "uint32" },
     ],
-    name: 'getPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "getPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'parameters',
+    name: "parameters",
     outputs: [
-      { name: 'factory', internalType: 'address', type: 'address' },
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "factory", internalType: "address", type: "address" },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IPositionManager
@@ -1997,255 +1997,255 @@ export const iPoolManagerAbi = [
 
 export const iPositionManagerAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: 'balance', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "balance", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'positionId', internalType: 'uint256', type: 'uint256' }],
-    name: 'burn',
+    type: "function",
+    inputs: [{ name: "positionId", internalType: "uint256", type: "uint256" }],
+    name: "burn",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'positionId', internalType: 'uint256', type: 'uint256' },
-      { name: 'recipient', internalType: 'address', type: 'address' },
+      { name: "positionId", internalType: "uint256", type: "uint256" },
+      { name: "recipient", internalType: "address", type: "address" },
     ],
-    name: 'collect',
+    name: "collect",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getAllPositions',
+    name: "getAllPositions",
     outputs: [
       {
-        name: 'positionInfo',
-        internalType: 'struct IPositionManager.PositionInfo[]',
-        type: 'tuple[]',
+        name: "positionInfo",
+        internalType: "struct IPositionManager.PositionInfo[]",
+        type: "tuple[]",
         components: [
-          { name: 'id', internalType: 'uint256', type: 'uint256' },
-          { name: 'owner', internalType: 'address', type: 'address' },
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-          { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+          { name: "id", internalType: "uint256", type: "uint256" },
+          { name: "owner", internalType: "address", type: "address" },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "liquidity", internalType: "uint128", type: "uint128" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+          { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
           {
-            name: 'feeGrowthInside0LastX128',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "feeGrowthInside0LastX128",
+            internalType: "uint256",
+            type: "uint256",
           },
           {
-            name: 'feeGrowthInside1LastX128',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "feeGrowthInside1LastX128",
+            internalType: "uint256",
+            type: "uint256",
           },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "operator", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct IPositionManager.MintParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct IPositionManager.MintParams",
+        type: "tuple",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'amount0Desired', internalType: 'uint256', type: 'uint256' },
-          { name: 'amount1Desired', internalType: 'uint256', type: 'uint256' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "amount0Desired", internalType: "uint256", type: "uint256" },
+          { name: "amount1Desired", internalType: "uint256", type: "uint256" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
         ],
       },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [
-      { name: 'positionId', internalType: 'uint256', type: 'uint256' },
-      { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "positionId", internalType: "uint256", type: "uint256" },
+      { name: "liquidity", internalType: "uint128", type: "uint128" },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'payable',
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Owed", internalType: "uint256", type: "uint256" },
+      { name: "amount1Owed", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mintCallback',
+    name: "mintCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "owner", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ISwapCallback
@@ -2253,17 +2253,17 @@ export const iPositionManagerAbi = [
 
 export const iSwapCallbackAbi = [
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Delta', internalType: 'int256', type: 'int256' },
-      { name: 'amount1Delta', internalType: 'int256', type: 'int256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Delta", internalType: "int256", type: "int256" },
+      { name: "amount1Delta", internalType: "int256", type: "int256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swapCallback',
+    name: "swapCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ISwapRouter
@@ -2271,445 +2271,445 @@ export const iSwapCallbackAbi = [
 
 export const iSwapRouterAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'zeroForOne',
-        internalType: 'bool',
-        type: 'bool',
+        name: "zeroForOne",
+        internalType: "bool",
+        type: "bool",
         indexed: false,
       },
       {
-        name: 'amountIn',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountIn",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amountInRemaining',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountInRemaining",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amountOut',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountOut",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Swap',
+    name: "Swap",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.ExactInputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.ExactInputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountIn', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
+          { name: "amountIn", internalType: "uint256", type: "uint256" },
           {
-            name: 'amountOutMinimum',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "amountOutMinimum",
+            internalType: "uint256",
+            type: "uint256",
           },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'exactInput',
-    outputs: [{ name: 'amountOut', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'payable',
+    name: "exactInput",
+    outputs: [{ name: "amountOut", internalType: "uint256", type: "uint256" }],
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.ExactOutputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.ExactOutputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountOut', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountInMaximum', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
+          { name: "amountOut", internalType: "uint256", type: "uint256" },
+          { name: "amountInMaximum", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'exactOutput',
-    outputs: [{ name: 'amountIn', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'payable',
+    name: "exactOutput",
+    outputs: [{ name: "amountIn", internalType: "uint256", type: "uint256" }],
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.QuoteExactInputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.QuoteExactInputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'amountIn', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "amountIn", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'quoteExactInput',
-    outputs: [{ name: 'amountOut', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'nonpayable',
+    name: "quoteExactInput",
+    outputs: [{ name: "amountOut", internalType: "uint256", type: "uint256" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.QuoteExactOutputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.QuoteExactOutputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'amountOut', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "amountOut", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'quoteExactOutput',
-    outputs: [{ name: 'amountIn', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'nonpayable',
+    name: "quoteExactOutput",
+    outputs: [{ name: "amountIn", internalType: "uint256", type: "uint256" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Delta', internalType: 'int256', type: 'int256' },
-      { name: 'amount1Delta', internalType: 'int256', type: 'int256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Delta", internalType: "int256", type: "int256" },
+      { name: "amount1Delta", internalType: "int256", type: "int256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swapCallback',
+    name: "swapCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // MyToken
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const myTokenAbi = [
-  { type: 'constructor', inputs: [], stateMutability: 'nonpayable' },
+  { type: "constructor", inputs: [], stateMutability: "nonpayable" },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'owner', internalType: 'address', type: 'address' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "owner", internalType: "address", type: "address" },
     ],
-    name: 'ERC721IncorrectOwner',
+    name: "ERC721IncorrectOwner",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC721InsufficientApproval',
+    name: "ERC721InsufficientApproval",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOperator',
+    type: "error",
+    inputs: [{ name: "operator", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOperator",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC721InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ERC721NonexistentToken',
+    type: "error",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ERC721NonexistentToken",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'OwnableInvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "OwnableInvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'OwnableUnauthorizedAccount',
+    type: "error",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "OwnableUnauthorizedAccount",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'previousOwner',
-        internalType: 'address',
-        type: 'address',
+        name: "previousOwner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'newOwner',
-        internalType: 'address',
-        type: 'address',
+        name: "newOwner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
     ],
-    name: 'OwnershipTransferred',
+    name: "OwnershipTransferred",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'quantity', internalType: 'uint256', type: 'uint256' }],
-    name: 'mint',
+    type: "function",
+    inputs: [{ name: "quantity", internalType: "uint256", type: "uint256" }],
+    name: "mint",
     outputs: [],
-    stateMutability: 'payable',
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'owner',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "owner",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'renounceOwnership',
+    name: "renounceOwnership",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'tokenURI',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "tokenURI",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'newOwner', internalType: 'address', type: 'address' }],
-    name: 'transferOwnership',
+    type: "function",
+    inputs: [{ name: "newOwner", internalType: "address", type: "address" }],
+    name: "transferOwnership",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Ownable
@@ -2717,389 +2717,389 @@ export const myTokenAbi = [
 
 export const ownableAbi = [
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'OwnableInvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "OwnableInvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'OwnableUnauthorizedAccount',
+    type: "error",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "OwnableUnauthorizedAccount",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'previousOwner',
-        internalType: 'address',
-        type: 'address',
+        name: "previousOwner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'newOwner',
-        internalType: 'address',
-        type: 'address',
+        name: "newOwner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
     ],
-    name: 'OwnershipTransferred',
+    name: "OwnershipTransferred",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'owner',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "owner",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'renounceOwnership',
+    name: "renounceOwnership",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'newOwner', internalType: 'address', type: 'address' }],
-    name: 'transferOwnership',
+    type: "function",
+    inputs: [{ name: "newOwner", internalType: "address", type: "address" }],
+    name: "transferOwnership",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Pool
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 export const poolAbi = [
-  { type: 'constructor', inputs: [], stateMutability: 'nonpayable' },
+  { type: "constructor", inputs: [], stateMutability: "nonpayable" },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "amount",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Burn',
+    name: "Burn",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'recipient',
-        internalType: 'address',
-        type: 'address',
+        name: "recipient",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Collect',
+    name: "Collect",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "amount",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
       {
-        name: 'amount0',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount0",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amount1",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Mint',
+    name: "Mint",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'recipient',
-        internalType: 'address',
-        type: 'address',
+        name: "recipient",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'amount0',
-        internalType: 'int256',
-        type: 'int256',
+        name: "amount0",
+        internalType: "int256",
+        type: "int256",
         indexed: false,
       },
       {
-        name: 'amount1',
-        internalType: 'int256',
-        type: 'int256',
+        name: "amount1",
+        internalType: "int256",
+        type: "int256",
         indexed: false,
       },
       {
-        name: 'sqrtPriceX96',
-        internalType: 'uint160',
-        type: 'uint160',
+        name: "sqrtPriceX96",
+        internalType: "uint160",
+        type: "uint160",
         indexed: false,
       },
       {
-        name: 'liquidity',
-        internalType: 'uint128',
-        type: 'uint128',
+        name: "liquidity",
+        internalType: "uint128",
+        type: "uint128",
         indexed: false,
       },
-      { name: 'tick', internalType: 'int24', type: 'int24', indexed: false },
+      { name: "tick", internalType: "int24", type: "int24", indexed: false },
     ],
-    name: 'Swap',
+    name: "Swap",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'amount', internalType: 'uint128', type: 'uint128' }],
-    name: 'burn',
+    type: "function",
+    inputs: [{ name: "amount", internalType: "uint128", type: "uint128" }],
+    name: "burn",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'amount0Requested', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount1Requested', internalType: 'uint128', type: 'uint128' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "amount0Requested", internalType: "uint128", type: "uint128" },
+      { name: "amount1Requested", internalType: "uint128", type: "uint128" },
     ],
-    name: 'collect',
+    name: "collect",
     outputs: [
-      { name: 'amount0', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount1', internalType: 'uint128', type: 'uint128' },
+      { name: "amount0", internalType: "uint128", type: "uint128" },
+      { name: "amount1", internalType: "uint128", type: "uint128" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'factory',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "factory",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'fee',
-    outputs: [{ name: '', internalType: 'uint24', type: 'uint24' }],
-    stateMutability: 'view',
+    name: "fee",
+    outputs: [{ name: "", internalType: "uint24", type: "uint24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'feeGrowthGlobal0X128',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "feeGrowthGlobal0X128",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'feeGrowthGlobal1X128',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "feeGrowthGlobal1X128",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'getPosition',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "getPosition",
     outputs: [
-      { name: '_liquidity', internalType: 'uint128', type: 'uint128' },
+      { name: "_liquidity", internalType: "uint128", type: "uint128" },
       {
-        name: 'feeGrowthInside0LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside0LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
       {
-        name: 'feeGrowthInside1LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside1LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
-      { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-      { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+      { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+      { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: '_sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
+      { name: "_sqrtPriceX96", internalType: "uint160", type: "uint160" },
     ],
-    name: 'initialize',
+    name: "initialize",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'liquidity',
-    outputs: [{ name: '', internalType: 'uint128', type: 'uint128' }],
-    stateMutability: 'view',
+    name: "liquidity",
+    outputs: [{ name: "", internalType: "uint128", type: "uint128" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipent', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint128', type: 'uint128' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "recipent", internalType: "address", type: "address" },
+      { name: "amount", internalType: "uint128", type: "uint128" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: '', internalType: 'address', type: 'address' }],
-    name: 'positions',
+    type: "function",
+    inputs: [{ name: "", internalType: "address", type: "address" }],
+    name: "positions",
     outputs: [
-      { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-      { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-      { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+      { name: "liquidity", internalType: "uint128", type: "uint128" },
+      { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+      { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
       {
-        name: 'feeGrowthInside0LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside0LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
       {
-        name: 'feeGrowthInside1LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside1LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'sqrtPriceX96',
-    outputs: [{ name: '', internalType: 'uint160', type: 'uint160' }],
-    stateMutability: 'view',
+    name: "sqrtPriceX96",
+    outputs: [{ name: "", internalType: "uint160", type: "uint160" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'zeroForOne', internalType: 'bool', type: 'bool' },
-      { name: 'amountSpecified', internalType: 'int256', type: 'int256' },
-      { name: 'sqrtPriceLimitX96', internalType: 'uint160', type: 'uint160' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "zeroForOne", internalType: "bool", type: "bool" },
+      { name: "amountSpecified", internalType: "int256", type: "int256" },
+      { name: "sqrtPriceLimitX96", internalType: "uint160", type: "uint160" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swap',
+    name: "swap",
     outputs: [
-      { name: 'amount0', internalType: 'int256', type: 'int256' },
-      { name: 'amount1', internalType: 'int256', type: 'int256' },
+      { name: "amount0", internalType: "int256", type: "int256" },
+      { name: "amount1", internalType: "int256", type: "int256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tick',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tick",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tickLower',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tickLower",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'tickUpper',
-    outputs: [{ name: '', internalType: 'int24', type: 'int24' }],
-    stateMutability: 'view',
+    name: "tickUpper",
+    outputs: [{ name: "", internalType: "int24", type: "int24" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'token0',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "token0",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'token1',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "token1",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // PoolManager
@@ -3107,170 +3107,170 @@ export const poolAbi = [
 
 export const poolManagerAbi = [
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'token0',
-        internalType: 'address',
-        type: 'address',
+        name: "token0",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
       {
-        name: 'token1',
-        internalType: 'address',
-        type: 'address',
+        name: "token1",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
-      { name: 'index', internalType: 'uint32', type: 'uint32', indexed: false },
+      { name: "index", internalType: "uint32", type: "uint32", indexed: false },
       {
-        name: 'tickLower',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickLower",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
       {
-        name: 'tickUpper',
-        internalType: 'int24',
-        type: 'int24',
+        name: "tickUpper",
+        internalType: "int24",
+        type: "int24",
         indexed: false,
       },
-      { name: 'fee', internalType: 'uint24', type: 'uint24', indexed: false },
+      { name: "fee", internalType: "uint24", type: "uint24", indexed: false },
       {
-        name: 'pool',
-        internalType: 'address',
-        type: 'address',
+        name: "pool",
+        internalType: "address",
+        type: "address",
         indexed: false,
       },
     ],
-    name: 'PoolCreated',
+    name: "PoolCreated",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct IPoolManager.CreateAndInitializeParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct IPoolManager.CreateAndInitializeParams",
+        type: "tuple",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
         ],
       },
     ],
-    name: 'createAndInitializePoolIfNecessary',
+    name: "createAndInitializePoolIfNecessary",
     outputs: [
-      { name: 'poolAddress', internalType: 'address', type: 'address' },
+      { name: "poolAddress", internalType: "address", type: "address" },
     ],
-    stateMutability: 'payable',
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    name: 'createPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'nonpayable',
+    name: "createPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getAllPools',
+    name: "getAllPools",
     outputs: [
       {
-        name: 'poolsInfo',
-        internalType: 'struct IPoolManager.PoolInfo[]',
-        type: 'tuple[]',
+        name: "poolsInfo",
+        internalType: "struct IPoolManager.PoolInfo[]",
+        type: "tuple[]",
         components: [
-          { name: 'pool', internalType: 'address', type: 'address' },
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'feeProtocol', internalType: 'uint8', type: 'uint8' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'tick', internalType: 'int24', type: 'int24' },
-          { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
-          { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
+          { name: "pool", internalType: "address", type: "address" },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "feeProtocol", internalType: "uint8", type: "uint8" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "tick", internalType: "int24", type: "int24" },
+          { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
+          { name: "liquidity", internalType: "uint128", type: "uint128" },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getPairs',
+    name: "getPairs",
     outputs: [
       {
-        name: '',
-        internalType: 'struct IPoolManager.Pair[]',
-        type: 'tuple[]',
+        name: "",
+        internalType: "struct IPoolManager.Pair[]",
+        type: "tuple[]",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'index', internalType: 'uint32', type: 'uint32' },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "index", internalType: "uint32", type: "uint32" },
     ],
-    name: 'getPool',
-    outputs: [{ name: 'pool', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "getPool",
+    outputs: [{ name: "pool", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    name: 'pairs',
+    type: "function",
+    inputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    name: "pairs",
     outputs: [
-      { name: 'token0', internalType: 'address', type: 'address' },
-      { name: 'token1', internalType: 'address', type: 'address' },
+      { name: "token0", internalType: "address", type: "address" },
+      { name: "token1", internalType: "address", type: "address" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'parameters',
+    name: "parameters",
     outputs: [
-      { name: 'factory', internalType: 'address', type: 'address' },
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
+      { name: "factory", internalType: "address", type: "address" },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: '', internalType: 'address', type: 'address' },
-      { name: '', internalType: 'address', type: 'address' },
-      { name: '', internalType: 'uint256', type: 'uint256' },
+      { name: "", internalType: "address", type: "address" },
+      { name: "", internalType: "address", type: "address" },
+      { name: "", internalType: "uint256", type: "uint256" },
     ],
-    name: 'pools',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "pools",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // PositionManager
@@ -3278,375 +3278,375 @@ export const poolManagerAbi = [
 
 export const positionManagerAbi = [
   {
-    type: 'constructor',
+    type: "constructor",
     inputs: [
-      { name: '_poolManager', internalType: 'address', type: 'address' },
+      { name: "_poolManager", internalType: "address", type: "address" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'owner', internalType: 'address', type: 'address' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "owner", internalType: "address", type: "address" },
     ],
-    name: 'ERC721IncorrectOwner',
+    name: "ERC721IncorrectOwner",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC721InsufficientApproval',
+    name: "ERC721InsufficientApproval",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'operator', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOperator',
+    type: "error",
+    inputs: [{ name: "operator", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOperator",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidOwner',
+    type: "error",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "ERC721InvalidOwner",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC721InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC721InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC721InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ERC721NonexistentToken',
+    type: "error",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ERC721NonexistentToken",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'approved',
-        internalType: 'address',
-        type: 'address',
+        name: "approved",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'operator',
-        internalType: 'address',
-        type: 'address',
+        name: "operator",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
-      { name: 'approved', internalType: 'bool', type: 'bool', indexed: false },
+      { name: "approved", internalType: "bool", type: "bool", indexed: false },
     ],
-    name: 'ApprovalForAll',
+    name: "ApprovalForAll",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'tokenId',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "tokenId",
+        internalType: "uint256",
+        type: "uint256",
         indexed: true,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
+    name: "approve",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'owner', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "owner", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'positionId', internalType: 'uint256', type: 'uint256' }],
-    name: 'burn',
+    type: "function",
+    inputs: [{ name: "positionId", internalType: "uint256", type: "uint256" }],
+    name: "burn",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'positionId', internalType: 'uint256', type: 'uint256' },
-      { name: 'recipient', internalType: 'address', type: 'address' },
+      { name: "positionId", internalType: "uint256", type: "uint256" },
+      { name: "recipient", internalType: "address", type: "address" },
     ],
-    name: 'collect',
+    name: "collect",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getAllPositions',
+    name: "getAllPositions",
     outputs: [
       {
-        name: 'positionInfo',
-        internalType: 'struct IPositionManager.PositionInfo[]',
-        type: 'tuple[]',
+        name: "positionInfo",
+        internalType: "struct IPositionManager.PositionInfo[]",
+        type: "tuple[]",
         components: [
-          { name: 'id', internalType: 'uint256', type: 'uint256' },
-          { name: 'owner', internalType: 'address', type: 'address' },
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'fee', internalType: 'uint24', type: 'uint24' },
-          { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-          { name: 'tickLower', internalType: 'int24', type: 'int24' },
-          { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-          { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-          { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+          { name: "id", internalType: "uint256", type: "uint256" },
+          { name: "owner", internalType: "address", type: "address" },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "fee", internalType: "uint24", type: "uint24" },
+          { name: "liquidity", internalType: "uint128", type: "uint128" },
+          { name: "tickLower", internalType: "int24", type: "int24" },
+          { name: "tickUpper", internalType: "int24", type: "int24" },
+          { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+          { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
           {
-            name: 'feeGrowthInside0LastX128',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "feeGrowthInside0LastX128",
+            internalType: "uint256",
+            type: "uint256",
           },
           {
-            name: 'feeGrowthInside1LastX128',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "feeGrowthInside1LastX128",
+            internalType: "uint256",
+            type: "uint256",
           },
         ],
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'getApproved',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "getApproved",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'getSender',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    name: "getSender",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'operator', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "operator", internalType: "address", type: "address" },
     ],
-    name: 'isApprovedForAll',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    name: "isApprovedForAll",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct IPositionManager.MintParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct IPositionManager.MintParams",
+        type: "tuple",
         components: [
-          { name: 'token0', internalType: 'address', type: 'address' },
-          { name: 'token1', internalType: 'address', type: 'address' },
-          { name: 'index', internalType: 'uint32', type: 'uint32' },
-          { name: 'amount0Desired', internalType: 'uint256', type: 'uint256' },
-          { name: 'amount1Desired', internalType: 'uint256', type: 'uint256' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
+          { name: "token0", internalType: "address", type: "address" },
+          { name: "token1", internalType: "address", type: "address" },
+          { name: "index", internalType: "uint32", type: "uint32" },
+          { name: "amount0Desired", internalType: "uint256", type: "uint256" },
+          { name: "amount1Desired", internalType: "uint256", type: "uint256" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
         ],
       },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [
-      { name: 'positionId', internalType: 'uint256', type: 'uint256' },
-      { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "positionId", internalType: "uint256", type: "uint256" },
+      { name: "liquidity", internalType: "uint128", type: "uint128" },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'payable',
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mintCallback',
+    name: "mintCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'ownerOf',
-    outputs: [{ name: '', internalType: 'address', type: 'address' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "ownerOf",
+    outputs: [{ name: "", internalType: "address", type: "address" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'poolManager',
+    name: "poolManager",
     outputs: [
-      { name: '', internalType: 'contract IPoolManager', type: 'address' },
+      { name: "", internalType: "contract IPoolManager", type: "address" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    name: 'positions',
+    type: "function",
+    inputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    name: "positions",
     outputs: [
-      { name: 'id', internalType: 'uint256', type: 'uint256' },
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'token0', internalType: 'address', type: 'address' },
-      { name: 'token1', internalType: 'address', type: 'address' },
-      { name: 'index', internalType: 'uint32', type: 'uint32' },
-      { name: 'fee', internalType: 'uint24', type: 'uint24' },
-      { name: 'liquidity', internalType: 'uint128', type: 'uint128' },
-      { name: 'tickLower', internalType: 'int24', type: 'int24' },
-      { name: 'tickUpper', internalType: 'int24', type: 'int24' },
-      { name: 'tokensOwed0', internalType: 'uint128', type: 'uint128' },
-      { name: 'tokensOwed1', internalType: 'uint128', type: 'uint128' },
+      { name: "id", internalType: "uint256", type: "uint256" },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "token0", internalType: "address", type: "address" },
+      { name: "token1", internalType: "address", type: "address" },
+      { name: "index", internalType: "uint32", type: "uint32" },
+      { name: "fee", internalType: "uint24", type: "uint24" },
+      { name: "liquidity", internalType: "uint128", type: "uint128" },
+      { name: "tickLower", internalType: "int24", type: "int24" },
+      { name: "tickUpper", internalType: "int24", type: "int24" },
+      { name: "tokensOwed0", internalType: "uint128", type: "uint128" },
+      { name: "tokensOwed1", internalType: "uint128", type: "uint128" },
       {
-        name: 'feeGrowthInside0LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside0LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
       {
-        name: 'feeGrowthInside1LastX128',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "feeGrowthInside1LastX128",
+        internalType: "uint256",
+        type: "uint256",
       },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'safeTransferFrom',
+    name: "safeTransferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'operator', internalType: 'address', type: 'address' },
-      { name: 'approved', internalType: 'bool', type: 'bool' },
+      { name: "operator", internalType: "address", type: "address" },
+      { name: "approved", internalType: "bool", type: "bool" },
     ],
-    name: 'setApprovalForAll',
+    name: "setApprovalForAll",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'interfaceId', internalType: 'bytes4', type: 'bytes4' }],
-    name: 'supportsInterface',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "interfaceId", internalType: "bytes4", type: "bytes4" }],
+    name: "supportsInterface",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'tokenId', internalType: 'uint256', type: 'uint256' }],
-    name: 'tokenURI',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "tokenId", internalType: "uint256", type: "uint256" }],
+    name: "tokenURI",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'tokenId', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "tokenId", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
+    name: "transferFrom",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // SafeCast
@@ -3654,32 +3654,32 @@ export const positionManagerAbi = [
 
 export const safeCastAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'bits', internalType: 'uint8', type: 'uint8' },
-      { name: 'value', internalType: 'int256', type: 'int256' },
+      { name: "bits", internalType: "uint8", type: "uint8" },
+      { name: "value", internalType: "int256", type: "int256" },
     ],
-    name: 'SafeCastOverflowedIntDowncast',
+    name: "SafeCastOverflowedIntDowncast",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'value', internalType: 'int256', type: 'int256' }],
-    name: 'SafeCastOverflowedIntToUint',
+    type: "error",
+    inputs: [{ name: "value", internalType: "int256", type: "int256" }],
+    name: "SafeCastOverflowedIntToUint",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'bits', internalType: 'uint8', type: 'uint8' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "bits", internalType: "uint8", type: "uint8" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'SafeCastOverflowedUintDowncast',
+    name: "SafeCastOverflowedUintDowncast",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'value', internalType: 'uint256', type: 'uint256' }],
-    name: 'SafeCastOverflowedUintToInt',
+    type: "error",
+    inputs: [{ name: "value", internalType: "uint256", type: "uint256" }],
+    name: "SafeCastOverflowedUintToInt",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Strings
@@ -3687,16 +3687,16 @@ export const safeCastAbi = [
 
 export const stringsAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
-      { name: 'length', internalType: 'uint256', type: 'uint256' },
+      { name: "value", internalType: "uint256", type: "uint256" },
+      { name: "length", internalType: "uint256", type: "uint256" },
     ],
-    name: 'StringsInsufficientHexLength',
+    name: "StringsInsufficientHexLength",
   },
-  { type: 'error', inputs: [], name: 'StringsInvalidAddressFormat' },
-  { type: 'error', inputs: [], name: 'StringsInvalidChar' },
-] as const
+  { type: "error", inputs: [], name: "StringsInvalidAddressFormat" },
+  { type: "error", inputs: [], name: "StringsInvalidChar" },
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // SwapRouter
@@ -3704,193 +3704,193 @@ export const stringsAbi = [
 
 export const swapRouterAbi = [
   {
-    type: 'constructor',
+    type: "constructor",
     inputs: [
-      { name: '_poolManager', internalType: 'address', type: 'address' },
+      { name: "_poolManager", internalType: "address", type: "address" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'sender',
-        internalType: 'address',
-        type: 'address',
+        name: "sender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'zeroForOne',
-        internalType: 'bool',
-        type: 'bool',
+        name: "zeroForOne",
+        internalType: "bool",
+        type: "bool",
         indexed: false,
       },
       {
-        name: 'amountIn',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountIn",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amountInRemaining',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountInRemaining",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
       {
-        name: 'amountOut',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "amountOut",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Swap',
+    name: "Swap",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.ExactInputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.ExactInputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountIn', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
+          { name: "amountIn", internalType: "uint256", type: "uint256" },
           {
-            name: 'amountOutMinimum',
-            internalType: 'uint256',
-            type: 'uint256',
+            name: "amountOutMinimum",
+            internalType: "uint256",
+            type: "uint256",
           },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'exactInput',
-    outputs: [{ name: 'amountOut', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'payable',
+    name: "exactInput",
+    outputs: [{ name: "amountOut", internalType: "uint256", type: "uint256" }],
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.ExactOutputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.ExactOutputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'recipient', internalType: 'address', type: 'address' },
-          { name: 'deadline', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountOut', internalType: 'uint256', type: 'uint256' },
-          { name: 'amountInMaximum', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "recipient", internalType: "address", type: "address" },
+          { name: "deadline", internalType: "uint256", type: "uint256" },
+          { name: "amountOut", internalType: "uint256", type: "uint256" },
+          { name: "amountInMaximum", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'exactOutput',
-    outputs: [{ name: 'amountIn', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'payable',
+    name: "exactOutput",
+    outputs: [{ name: "amountIn", internalType: "uint256", type: "uint256" }],
+    stateMutability: "payable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'poolManager',
+    name: "poolManager",
     outputs: [
-      { name: '', internalType: 'contract IPoolManager', type: 'address' },
+      { name: "", internalType: "contract IPoolManager", type: "address" },
     ],
-    stateMutability: 'view',
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.QuoteExactInputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.QuoteExactInputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'amountIn', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "amountIn", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'quoteExactInput',
-    outputs: [{ name: 'amountOut', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'nonpayable',
+    name: "quoteExactInput",
+    outputs: [{ name: "amountOut", internalType: "uint256", type: "uint256" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
       {
-        name: 'params',
-        internalType: 'struct ISwapRouter.QuoteExactOutputParams',
-        type: 'tuple',
+        name: "params",
+        internalType: "struct ISwapRouter.QuoteExactOutputParams",
+        type: "tuple",
         components: [
-          { name: 'tokenIn', internalType: 'address', type: 'address' },
-          { name: 'tokenOut', internalType: 'address', type: 'address' },
-          { name: 'indexPath', internalType: 'uint32[]', type: 'uint32[]' },
-          { name: 'amountOut', internalType: 'uint256', type: 'uint256' },
+          { name: "tokenIn", internalType: "address", type: "address" },
+          { name: "tokenOut", internalType: "address", type: "address" },
+          { name: "indexPath", internalType: "uint32[]", type: "uint32[]" },
+          { name: "amountOut", internalType: "uint256", type: "uint256" },
           {
-            name: 'sqrtPriceLimitX96',
-            internalType: 'uint160',
-            type: 'uint160',
+            name: "sqrtPriceLimitX96",
+            internalType: "uint160",
+            type: "uint160",
           },
         ],
       },
     ],
-    name: 'quoteExactOutput',
-    outputs: [{ name: 'amountIn', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'nonpayable',
+    name: "quoteExactOutput",
+    outputs: [{ name: "amountIn", internalType: "uint256", type: "uint256" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Delta', internalType: 'int256', type: 'int256' },
-      { name: 'amount1Delta', internalType: 'int256', type: 'int256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Delta", internalType: "int256", type: "int256" },
+      { name: "amount1Delta", internalType: "int256", type: "int256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swapCallback',
+    name: "swapCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'pool', internalType: 'contract IPool', type: 'address' },
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'zeroForOne', internalType: 'bool', type: 'bool' },
-      { name: 'amountSpecified', internalType: 'int256', type: 'int256' },
-      { name: 'sqrtPriceLimitX96', internalType: 'uint160', type: 'uint160' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "pool", internalType: "contract IPool", type: "address" },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "zeroForOne", internalType: "bool", type: "bool" },
+      { name: "amountSpecified", internalType: "int256", type: "int256" },
+      { name: "sqrtPriceLimitX96", internalType: "uint160", type: "uint160" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swapInPool',
+    name: "swapInPool",
     outputs: [
-      { name: 'amount0', internalType: 'int256', type: 'int256' },
-      { name: 'amount1', internalType: 'int256', type: 'int256' },
+      { name: "amount0", internalType: "int256", type: "int256" },
+      { name: "amount1", internalType: "int256", type: "int256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // TestERC20
@@ -3898,186 +3898,186 @@ export const swapRouterAbi = [
 
 export const testErc20Abi = [
   {
-    type: 'constructor',
+    type: "constructor",
     inputs: [
-      { name: 'name', internalType: 'string', type: 'string' },
-      { name: 'symbol', internalType: 'string', type: 'string' },
-      { name: 'totalSupply', internalType: 'uint256', type: 'uint256' },
+      { name: "name", internalType: "string", type: "string" },
+      { name: "symbol", internalType: "string", type: "string" },
+      { name: "totalSupply", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'allowance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "allowance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientAllowance',
+    name: "ERC20InsufficientAllowance",
   },
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sender', internalType: 'address', type: 'address' },
-      { name: 'balance', internalType: 'uint256', type: 'uint256' },
-      { name: 'needed', internalType: 'uint256', type: 'uint256' },
+      { name: "sender", internalType: "address", type: "address" },
+      { name: "balance", internalType: "uint256", type: "uint256" },
+      { name: "needed", internalType: "uint256", type: "uint256" },
     ],
-    name: 'ERC20InsufficientBalance',
+    name: "ERC20InsufficientBalance",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'approver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidApprover',
+    type: "error",
+    inputs: [{ name: "approver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidApprover",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'receiver', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidReceiver',
+    type: "error",
+    inputs: [{ name: "receiver", internalType: "address", type: "address" }],
+    name: "ERC20InvalidReceiver",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'sender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSender',
+    type: "error",
+    inputs: [{ name: "sender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSender",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'spender', internalType: 'address', type: 'address' }],
-    name: 'ERC20InvalidSpender',
+    type: "error",
+    inputs: [{ name: "spender", internalType: "address", type: "address" }],
+    name: "ERC20InvalidSpender",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
       {
-        name: 'owner',
-        internalType: 'address',
-        type: 'address',
+        name: "owner",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'spender',
-        internalType: 'address',
-        type: 'address',
+        name: "spender",
+        internalType: "address",
+        type: "address",
         indexed: true,
       },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Approval',
+    name: "Approval",
   },
   {
-    type: 'event',
+    type: "event",
     anonymous: false,
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address', indexed: true },
-      { name: 'to', internalType: 'address', type: 'address', indexed: true },
+      { name: "from", internalType: "address", type: "address", indexed: true },
+      { name: "to", internalType: "address", type: "address", indexed: true },
       {
-        name: 'value',
-        internalType: 'uint256',
-        type: 'uint256',
+        name: "value",
+        internalType: "uint256",
+        type: "uint256",
         indexed: false,
       },
     ],
-    name: 'Transfer',
+    name: "Transfer",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'owner', internalType: 'address', type: 'address' },
-      { name: 'spender', internalType: 'address', type: 'address' },
+      { name: "owner", internalType: "address", type: "address" },
+      { name: "spender", internalType: "address", type: "address" },
     ],
-    name: 'allowance',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "allowance",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'spender', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "spender", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'approve',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "approve",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'account', internalType: 'address', type: 'address' }],
-    name: 'balanceOf',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    type: "function",
+    inputs: [{ name: "account", internalType: "address", type: "address" }],
+    name: "balanceOf",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
-    inputs: [{ name: 'amount', internalType: 'uint256', type: 'uint256' }],
-    name: 'burn',
+    type: "function",
+    inputs: [{ name: "amount", internalType: "uint256", type: "uint256" }],
+    name: "burn",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'decimals',
-    outputs: [{ name: '', internalType: 'uint8', type: 'uint8' }],
-    stateMutability: 'view',
+    name: "decimals",
+    outputs: [{ name: "", internalType: "uint8", type: "uint8" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "amount", internalType: "uint256", type: "uint256" },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'name',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "name",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'symbol',
-    outputs: [{ name: '', internalType: 'string', type: 'string' }],
-    stateMutability: 'view',
+    name: "symbol",
+    outputs: [{ name: "", internalType: "string", type: "string" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [],
-    name: 'totalSupply',
-    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
-    stateMutability: 'view',
+    name: "totalSupply",
+    outputs: [{ name: "", internalType: "uint256", type: "uint256" }],
+    stateMutability: "view",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transfer',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transfer",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'from', internalType: 'address', type: 'address' },
-      { name: 'to', internalType: 'address', type: 'address' },
-      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: "from", internalType: "address", type: "address" },
+      { name: "to", internalType: "address", type: "address" },
+      { name: "value", internalType: "uint256", type: "uint256" },
     ],
-    name: 'transferFrom',
-    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
-    stateMutability: 'nonpayable',
+    name: "transferFrom",
+    outputs: [{ name: "", internalType: "bool", type: "bool" }],
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // TestPoolLP
@@ -4085,59 +4085,59 @@ export const testErc20Abi = [
 
 export const testPoolLpAbi = [
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount', internalType: 'uint128', type: 'uint128' },
-      { name: 'pool', internalType: 'address', type: 'address' },
+      { name: "amount", internalType: "uint128", type: "uint128" },
+      { name: "pool", internalType: "address", type: "address" },
     ],
-    name: 'burn',
+    name: "burn",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'pool', internalType: 'address', type: 'address' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "pool", internalType: "address", type: "address" },
     ],
-    name: 'collect',
+    name: "collect",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'uint128', type: 'uint128' },
-      { name: 'pool', internalType: 'address', type: 'address' },
-      { name: 'tokenA', internalType: 'address', type: 'address' },
-      { name: 'tokenB', internalType: 'address', type: 'address' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "amount", internalType: "uint128", type: "uint128" },
+      { name: "pool", internalType: "address", type: "address" },
+      { name: "tokenA", internalType: "address", type: "address" },
+      { name: "tokenB", internalType: "address", type: "address" },
     ],
-    name: 'mint',
+    name: "mint",
     outputs: [
-      { name: 'amount0', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1', internalType: 'uint256', type: 'uint256' },
+      { name: "amount0", internalType: "uint256", type: "uint256" },
+      { name: "amount1", internalType: "uint256", type: "uint256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'amount1Owed', internalType: 'uint256', type: 'uint256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Owed", internalType: "uint256", type: "uint256" },
+      { name: "amount1Owed", internalType: "uint256", type: "uint256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'mintCallback',
+    name: "mintCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // TestSwap
@@ -4145,34 +4145,34 @@ export const testPoolLpAbi = [
 
 export const testSwapAbi = [
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'amount0Delta', internalType: 'int256', type: 'int256' },
-      { name: 'amount1Delta', internalType: 'int256', type: 'int256' },
-      { name: 'data', internalType: 'bytes', type: 'bytes' },
+      { name: "amount0Delta", internalType: "int256", type: "int256" },
+      { name: "amount1Delta", internalType: "int256", type: "int256" },
+      { name: "data", internalType: "bytes", type: "bytes" },
     ],
-    name: 'swapCallback',
+    name: "swapCallback",
     outputs: [],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
   {
-    type: 'function',
+    type: "function",
     inputs: [
-      { name: 'recipient', internalType: 'address', type: 'address' },
-      { name: 'amount', internalType: 'int256', type: 'int256' },
-      { name: 'sqrtPriceLimitX96', internalType: 'uint160', type: 'uint160' },
-      { name: 'pool', internalType: 'address', type: 'address' },
-      { name: 'token0', internalType: 'address', type: 'address' },
-      { name: 'token1', internalType: 'address', type: 'address' },
+      { name: "recipient", internalType: "address", type: "address" },
+      { name: "amount", internalType: "int256", type: "int256" },
+      { name: "sqrtPriceLimitX96", internalType: "uint160", type: "uint160" },
+      { name: "pool", internalType: "address", type: "address" },
+      { name: "token0", internalType: "address", type: "address" },
+      { name: "token1", internalType: "address", type: "address" },
     ],
-    name: 'testSwap',
+    name: "testSwap",
     outputs: [
-      { name: 'amount0', internalType: 'int256', type: 'int256' },
-      { name: 'amount1', internalType: 'int256', type: 'int256' },
+      { name: "amount0", internalType: "int256", type: "int256" },
+      { name: "amount1", internalType: "int256", type: "int256" },
     ],
-    stateMutability: 'nonpayable',
+    stateMutability: "nonpayable",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // TickMath
@@ -4180,18 +4180,18 @@ export const testSwapAbi = [
 
 export const tickMathAbi = [
   {
-    type: 'error',
+    type: "error",
     inputs: [
-      { name: 'sqrtPriceX96', internalType: 'uint160', type: 'uint160' },
+      { name: "sqrtPriceX96", internalType: "uint160", type: "uint160" },
     ],
-    name: 'InvalidSqrtPrice',
+    name: "InvalidSqrtPrice",
   },
   {
-    type: 'error',
-    inputs: [{ name: 'tick', internalType: 'int24', type: 'int24' }],
-    name: 'InvalidTick',
+    type: "error",
+    inputs: [{ name: "tick", internalType: "int24", type: "int24" }],
+    name: "InvalidTick",
   },
-] as const
+] as const;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // React
@@ -4202,85 +4202,85 @@ export const tickMathAbi = [
  */
 export const useReadDebugToken = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"allowance"`
  */
 export const useReadDebugTokenAllowance = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-  functionName: 'allowance',
-})
+  functionName: "allowance",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadDebugTokenBalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"decimals"`
  */
 export const useReadDebugTokenDecimals = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-  functionName: 'decimals',
-})
+  functionName: "decimals",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"name"`
  */
 export const useReadDebugTokenName = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"symbol"`
  */
 export const useReadDebugTokenSymbol = /*#__PURE__*/ createUseReadContract({
   abi: debugTokenAbi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"totalSupply"`
  */
 export const useReadDebugTokenTotalSupply = /*#__PURE__*/ createUseReadContract(
-  { abi: debugTokenAbi, functionName: 'totalSupply' },
-)
+  { abi: debugTokenAbi, functionName: "totalSupply" }
+);
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link debugTokenAbi}__
  */
 export const useWriteDebugToken = /*#__PURE__*/ createUseWriteContract({
   abi: debugTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"approve"`
  */
 export const useWriteDebugTokenApprove = /*#__PURE__*/ createUseWriteContract({
   abi: debugTokenAbi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"mint"`
  */
 export const useWriteDebugTokenMint = /*#__PURE__*/ createUseWriteContract({
   abi: debugTokenAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"transfer"`
  */
 export const useWriteDebugTokenTransfer = /*#__PURE__*/ createUseWriteContract({
   abi: debugTokenAbi,
-  functionName: 'transfer',
-})
+  functionName: "transfer",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"transferFrom"`
@@ -4288,15 +4288,15 @@ export const useWriteDebugTokenTransfer = /*#__PURE__*/ createUseWriteContract({
 export const useWriteDebugTokenTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: debugTokenAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link debugTokenAbi}__
  */
 export const useSimulateDebugToken = /*#__PURE__*/ createUseSimulateContract({
   abi: debugTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"approve"`
@@ -4304,8 +4304,8 @@ export const useSimulateDebugToken = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateDebugTokenApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: debugTokenAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"mint"`
@@ -4313,8 +4313,8 @@ export const useSimulateDebugTokenApprove =
 export const useSimulateDebugTokenMint =
   /*#__PURE__*/ createUseSimulateContract({
     abi: debugTokenAbi,
-    functionName: 'mint',
-  })
+    functionName: "mint",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"transfer"`
@@ -4322,8 +4322,8 @@ export const useSimulateDebugTokenMint =
 export const useSimulateDebugTokenTransfer =
   /*#__PURE__*/ createUseSimulateContract({
     abi: debugTokenAbi,
-    functionName: 'transfer',
-  })
+    functionName: "transfer",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link debugTokenAbi}__ and `functionName` set to `"transferFrom"`
@@ -4331,14 +4331,14 @@ export const useSimulateDebugTokenTransfer =
 export const useSimulateDebugTokenTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: debugTokenAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link debugTokenAbi}__
  */
 export const useWatchDebugTokenEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: debugTokenAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: debugTokenAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link debugTokenAbi}__ and `eventName` set to `"Approval"`
@@ -4346,8 +4346,8 @@ export const useWatchDebugTokenEvent =
 export const useWatchDebugTokenApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: debugTokenAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link debugTokenAbi}__ and `eventName` set to `"Transfer"`
@@ -4355,15 +4355,15 @@ export const useWatchDebugTokenApprovalEvent =
 export const useWatchDebugTokenTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: debugTokenAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc165Abi}__
  */
 export const useReadErc165 = /*#__PURE__*/ createUseReadContract({
   abi: erc165Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc165Abi}__ and `functionName` set to `"supportsInterface"`
@@ -4371,116 +4371,116 @@ export const useReadErc165 = /*#__PURE__*/ createUseReadContract({
 export const useReadErc165SupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: erc165Abi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__
  */
 export const useReadErc20 = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"allowance"`
  */
 export const useReadErc20Allowance = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'allowance',
-})
+  functionName: "allowance",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadErc20BalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"decimals"`
  */
 export const useReadErc20Decimals = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'decimals',
-})
+  functionName: "decimals",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"name"`
  */
 export const useReadErc20Name = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"symbol"`
  */
 export const useReadErc20Symbol = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"totalSupply"`
  */
 export const useReadErc20TotalSupply = /*#__PURE__*/ createUseReadContract({
   abi: erc20Abi,
-  functionName: 'totalSupply',
-})
+  functionName: "totalSupply",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc20Abi}__
  */
 export const useWriteErc20 = /*#__PURE__*/ createUseWriteContract({
   abi: erc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"approve"`
  */
 export const useWriteErc20Approve = /*#__PURE__*/ createUseWriteContract({
   abi: erc20Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"transfer"`
  */
 export const useWriteErc20Transfer = /*#__PURE__*/ createUseWriteContract({
   abi: erc20Abi,
-  functionName: 'transfer',
-})
+  functionName: "transfer",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"transferFrom"`
  */
 export const useWriteErc20TransferFrom = /*#__PURE__*/ createUseWriteContract({
   abi: erc20Abi,
-  functionName: 'transferFrom',
-})
+  functionName: "transferFrom",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc20Abi}__
  */
 export const useSimulateErc20 = /*#__PURE__*/ createUseSimulateContract({
   abi: erc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"approve"`
  */
 export const useSimulateErc20Approve = /*#__PURE__*/ createUseSimulateContract({
   abi: erc20Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"transfer"`
  */
 export const useSimulateErc20Transfer = /*#__PURE__*/ createUseSimulateContract(
-  { abi: erc20Abi, functionName: 'transfer' },
-)
+  { abi: erc20Abi, functionName: "transfer" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc20Abi}__ and `functionName` set to `"transferFrom"`
@@ -4488,15 +4488,15 @@ export const useSimulateErc20Transfer = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateErc20TransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: erc20Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc20Abi}__
  */
 export const useWatchErc20Event = /*#__PURE__*/ createUseWatchContractEvent({
   abi: erc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc20Abi}__ and `eventName` set to `"Approval"`
@@ -4504,8 +4504,8 @@ export const useWatchErc20Event = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchErc20ApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: erc20Abi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc20Abi}__ and `eventName` set to `"Transfer"`
@@ -4513,31 +4513,31 @@ export const useWatchErc20ApprovalEvent =
 export const useWatchErc20TransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: erc20Abi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__
  */
 export const useReadErc721 = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadErc721BalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"getApproved"`
  */
 export const useReadErc721GetApproved = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'getApproved',
-})
+  functionName: "getApproved",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"isApprovedForAll"`
@@ -4545,24 +4545,24 @@ export const useReadErc721GetApproved = /*#__PURE__*/ createUseReadContract({
 export const useReadErc721IsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: erc721Abi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"name"`
  */
 export const useReadErc721Name = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"ownerOf"`
  */
 export const useReadErc721OwnerOf = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'ownerOf',
-})
+  functionName: "ownerOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"supportsInterface"`
@@ -4570,39 +4570,39 @@ export const useReadErc721OwnerOf = /*#__PURE__*/ createUseReadContract({
 export const useReadErc721SupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: erc721Abi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"symbol"`
  */
 export const useReadErc721Symbol = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"tokenURI"`
  */
 export const useReadErc721TokenUri = /*#__PURE__*/ createUseReadContract({
   abi: erc721Abi,
-  functionName: 'tokenURI',
-})
+  functionName: "tokenURI",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc721Abi}__
  */
 export const useWriteErc721 = /*#__PURE__*/ createUseWriteContract({
   abi: erc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"approve"`
  */
 export const useWriteErc721Approve = /*#__PURE__*/ createUseWriteContract({
   abi: erc721Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"safeTransferFrom"`
@@ -4610,8 +4610,8 @@ export const useWriteErc721Approve = /*#__PURE__*/ createUseWriteContract({
 export const useWriteErc721SafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: erc721Abi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"setApprovalForAll"`
@@ -4619,30 +4619,30 @@ export const useWriteErc721SafeTransferFrom =
 export const useWriteErc721SetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: erc721Abi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"transferFrom"`
  */
 export const useWriteErc721TransferFrom = /*#__PURE__*/ createUseWriteContract({
   abi: erc721Abi,
-  functionName: 'transferFrom',
-})
+  functionName: "transferFrom",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc721Abi}__
  */
 export const useSimulateErc721 = /*#__PURE__*/ createUseSimulateContract({
   abi: erc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"approve"`
  */
 export const useSimulateErc721Approve = /*#__PURE__*/ createUseSimulateContract(
-  { abi: erc721Abi, functionName: 'approve' },
-)
+  { abi: erc721Abi, functionName: "approve" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"safeTransferFrom"`
@@ -4650,8 +4650,8 @@ export const useSimulateErc721Approve = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateErc721SafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: erc721Abi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"setApprovalForAll"`
@@ -4659,8 +4659,8 @@ export const useSimulateErc721SafeTransferFrom =
 export const useSimulateErc721SetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: erc721Abi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link erc721Abi}__ and `functionName` set to `"transferFrom"`
@@ -4668,15 +4668,15 @@ export const useSimulateErc721SetApprovalForAll =
 export const useSimulateErc721TransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: erc721Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc721Abi}__
  */
 export const useWatchErc721Event = /*#__PURE__*/ createUseWatchContractEvent({
   abi: erc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc721Abi}__ and `eventName` set to `"Approval"`
@@ -4684,8 +4684,8 @@ export const useWatchErc721Event = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchErc721ApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: erc721Abi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc721Abi}__ and `eventName` set to `"ApprovalForAll"`
@@ -4693,8 +4693,8 @@ export const useWatchErc721ApprovalEvent =
 export const useWatchErc721ApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: erc721Abi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link erc721Abi}__ and `eventName` set to `"Transfer"`
@@ -4702,61 +4702,61 @@ export const useWatchErc721ApprovalForAllEvent =
 export const useWatchErc721TransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: erc721Abi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link factoryAbi}__
  */
 export const useReadFactory = /*#__PURE__*/ createUseReadContract({
   abi: factoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link factoryAbi}__ and `functionName` set to `"getPool"`
  */
 export const useReadFactoryGetPool = /*#__PURE__*/ createUseReadContract({
   abi: factoryAbi,
-  functionName: 'getPool',
-})
+  functionName: "getPool",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link factoryAbi}__ and `functionName` set to `"parameters"`
  */
 export const useReadFactoryParameters = /*#__PURE__*/ createUseReadContract({
   abi: factoryAbi,
-  functionName: 'parameters',
-})
+  functionName: "parameters",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link factoryAbi}__ and `functionName` set to `"pools"`
  */
 export const useReadFactoryPools = /*#__PURE__*/ createUseReadContract({
   abi: factoryAbi,
-  functionName: 'pools',
-})
+  functionName: "pools",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link factoryAbi}__
  */
 export const useWriteFactory = /*#__PURE__*/ createUseWriteContract({
   abi: factoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link factoryAbi}__ and `functionName` set to `"createPool"`
  */
 export const useWriteFactoryCreatePool = /*#__PURE__*/ createUseWriteContract({
   abi: factoryAbi,
-  functionName: 'createPool',
-})
+  functionName: "createPool",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link factoryAbi}__
  */
 export const useSimulateFactory = /*#__PURE__*/ createUseSimulateContract({
   abi: factoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link factoryAbi}__ and `functionName` set to `"createPool"`
@@ -4764,15 +4764,15 @@ export const useSimulateFactory = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateFactoryCreatePool =
   /*#__PURE__*/ createUseSimulateContract({
     abi: factoryAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link factoryAbi}__
  */
 export const useWatchFactoryEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: factoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link factoryAbi}__ and `eventName` set to `"PoolCreated"`
@@ -4780,15 +4780,15 @@ export const useWatchFactoryEvent = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchFactoryPoolCreatedEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: factoryAbi,
-    eventName: 'PoolCreated',
-  })
+    eventName: "PoolCreated",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc165Abi}__
  */
 export const useReadIerc165 = /*#__PURE__*/ createUseReadContract({
   abi: ierc165Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc165Abi}__ and `functionName` set to `"supportsInterface"`
@@ -4796,84 +4796,84 @@ export const useReadIerc165 = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc165SupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc165Abi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20Abi}__
  */
 export const useReadIerc20 = /*#__PURE__*/ createUseReadContract({
   abi: ierc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"allowance"`
  */
 export const useReadIerc20Allowance = /*#__PURE__*/ createUseReadContract({
   abi: ierc20Abi,
-  functionName: 'allowance',
-})
+  functionName: "allowance",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadIerc20BalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: ierc20Abi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"totalSupply"`
  */
 export const useReadIerc20TotalSupply = /*#__PURE__*/ createUseReadContract({
   abi: ierc20Abi,
-  functionName: 'totalSupply',
-})
+  functionName: "totalSupply",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20Abi}__
  */
 export const useWriteIerc20 = /*#__PURE__*/ createUseWriteContract({
   abi: ierc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"approve"`
  */
 export const useWriteIerc20Approve = /*#__PURE__*/ createUseWriteContract({
   abi: ierc20Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"transfer"`
  */
 export const useWriteIerc20Transfer = /*#__PURE__*/ createUseWriteContract({
   abi: ierc20Abi,
-  functionName: 'transfer',
-})
+  functionName: "transfer",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"transferFrom"`
  */
 export const useWriteIerc20TransferFrom = /*#__PURE__*/ createUseWriteContract({
   abi: ierc20Abi,
-  functionName: 'transferFrom',
-})
+  functionName: "transferFrom",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20Abi}__
  */
 export const useSimulateIerc20 = /*#__PURE__*/ createUseSimulateContract({
   abi: ierc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"approve"`
  */
 export const useSimulateIerc20Approve = /*#__PURE__*/ createUseSimulateContract(
-  { abi: ierc20Abi, functionName: 'approve' },
-)
+  { abi: ierc20Abi, functionName: "approve" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"transfer"`
@@ -4881,8 +4881,8 @@ export const useSimulateIerc20Approve = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateIerc20Transfer =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc20Abi,
-    functionName: 'transfer',
-  })
+    functionName: "transfer",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20Abi}__ and `functionName` set to `"transferFrom"`
@@ -4890,15 +4890,15 @@ export const useSimulateIerc20Transfer =
 export const useSimulateIerc20TransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc20Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20Abi}__
  */
 export const useWatchIerc20Event = /*#__PURE__*/ createUseWatchContractEvent({
   abi: ierc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20Abi}__ and `eventName` set to `"Approval"`
@@ -4906,8 +4906,8 @@ export const useWatchIerc20Event = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchIerc20ApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc20Abi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20Abi}__ and `eventName` set to `"Transfer"`
@@ -4915,15 +4915,15 @@ export const useWatchIerc20ApprovalEvent =
 export const useWatchIerc20TransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc20Abi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__
  */
 export const useReadIerc20Metadata = /*#__PURE__*/ createUseReadContract({
   abi: ierc20MetadataAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"allowance"`
@@ -4931,8 +4931,8 @@ export const useReadIerc20Metadata = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc20MetadataAllowance =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc20MetadataAbi,
-    functionName: 'allowance',
-  })
+    functionName: "allowance",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"balanceOf"`
@@ -4940,8 +4940,8 @@ export const useReadIerc20MetadataAllowance =
 export const useReadIerc20MetadataBalanceOf =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc20MetadataAbi,
-    functionName: 'balanceOf',
-  })
+    functionName: "balanceOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"decimals"`
@@ -4949,24 +4949,24 @@ export const useReadIerc20MetadataBalanceOf =
 export const useReadIerc20MetadataDecimals =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc20MetadataAbi,
-    functionName: 'decimals',
-  })
+    functionName: "decimals",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"name"`
  */
 export const useReadIerc20MetadataName = /*#__PURE__*/ createUseReadContract({
   abi: ierc20MetadataAbi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"symbol"`
  */
 export const useReadIerc20MetadataSymbol = /*#__PURE__*/ createUseReadContract({
   abi: ierc20MetadataAbi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"totalSupply"`
@@ -4974,15 +4974,15 @@ export const useReadIerc20MetadataSymbol = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc20MetadataTotalSupply =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc20MetadataAbi,
-    functionName: 'totalSupply',
-  })
+    functionName: "totalSupply",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20MetadataAbi}__
  */
 export const useWriteIerc20Metadata = /*#__PURE__*/ createUseWriteContract({
   abi: ierc20MetadataAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"approve"`
@@ -4990,8 +4990,8 @@ export const useWriteIerc20Metadata = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIerc20MetadataApprove =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc20MetadataAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"transfer"`
@@ -4999,8 +4999,8 @@ export const useWriteIerc20MetadataApprove =
 export const useWriteIerc20MetadataTransfer =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc20MetadataAbi,
-    functionName: 'transfer',
-  })
+    functionName: "transfer",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"transferFrom"`
@@ -5008,14 +5008,14 @@ export const useWriteIerc20MetadataTransfer =
 export const useWriteIerc20MetadataTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc20MetadataAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20MetadataAbi}__
  */
 export const useSimulateIerc20Metadata =
-  /*#__PURE__*/ createUseSimulateContract({ abi: ierc20MetadataAbi })
+  /*#__PURE__*/ createUseSimulateContract({ abi: ierc20MetadataAbi });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"approve"`
@@ -5023,8 +5023,8 @@ export const useSimulateIerc20Metadata =
 export const useSimulateIerc20MetadataApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc20MetadataAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"transfer"`
@@ -5032,8 +5032,8 @@ export const useSimulateIerc20MetadataApprove =
 export const useSimulateIerc20MetadataTransfer =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc20MetadataAbi,
-    functionName: 'transfer',
-  })
+    functionName: "transfer",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `functionName` set to `"transferFrom"`
@@ -5041,14 +5041,14 @@ export const useSimulateIerc20MetadataTransfer =
 export const useSimulateIerc20MetadataTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc20MetadataAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20MetadataAbi}__
  */
 export const useWatchIerc20MetadataEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: ierc20MetadataAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: ierc20MetadataAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `eventName` set to `"Approval"`
@@ -5056,8 +5056,8 @@ export const useWatchIerc20MetadataEvent =
 export const useWatchIerc20MetadataApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc20MetadataAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc20MetadataAbi}__ and `eventName` set to `"Transfer"`
@@ -5065,31 +5065,31 @@ export const useWatchIerc20MetadataApprovalEvent =
 export const useWatchIerc20MetadataTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc20MetadataAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__
  */
 export const useReadIerc721 = /*#__PURE__*/ createUseReadContract({
   abi: ierc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadIerc721BalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: ierc721Abi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"getApproved"`
  */
 export const useReadIerc721GetApproved = /*#__PURE__*/ createUseReadContract({
   abi: ierc721Abi,
-  functionName: 'getApproved',
-})
+  functionName: "getApproved",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"isApprovedForAll"`
@@ -5097,16 +5097,16 @@ export const useReadIerc721GetApproved = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc721IsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721Abi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"ownerOf"`
  */
 export const useReadIerc721OwnerOf = /*#__PURE__*/ createUseReadContract({
   abi: ierc721Abi,
-  functionName: 'ownerOf',
-})
+  functionName: "ownerOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"supportsInterface"`
@@ -5114,23 +5114,23 @@ export const useReadIerc721OwnerOf = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc721SupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721Abi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721Abi}__
  */
 export const useWriteIerc721 = /*#__PURE__*/ createUseWriteContract({
   abi: ierc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"approve"`
  */
 export const useWriteIerc721Approve = /*#__PURE__*/ createUseWriteContract({
   abi: ierc721Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"safeTransferFrom"`
@@ -5138,8 +5138,8 @@ export const useWriteIerc721Approve = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIerc721SafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721Abi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"setApprovalForAll"`
@@ -5147,22 +5147,22 @@ export const useWriteIerc721SafeTransferFrom =
 export const useWriteIerc721SetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721Abi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"transferFrom"`
  */
 export const useWriteIerc721TransferFrom = /*#__PURE__*/ createUseWriteContract(
-  { abi: ierc721Abi, functionName: 'transferFrom' },
-)
+  { abi: ierc721Abi, functionName: "transferFrom" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721Abi}__
  */
 export const useSimulateIerc721 = /*#__PURE__*/ createUseSimulateContract({
   abi: ierc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"approve"`
@@ -5170,8 +5170,8 @@ export const useSimulateIerc721 = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateIerc721Approve =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721Abi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"safeTransferFrom"`
@@ -5179,8 +5179,8 @@ export const useSimulateIerc721Approve =
 export const useSimulateIerc721SafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721Abi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"setApprovalForAll"`
@@ -5188,8 +5188,8 @@ export const useSimulateIerc721SafeTransferFrom =
 export const useSimulateIerc721SetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721Abi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721Abi}__ and `functionName` set to `"transferFrom"`
@@ -5197,15 +5197,15 @@ export const useSimulateIerc721SetApprovalForAll =
 export const useSimulateIerc721TransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721Abi}__
  */
 export const useWatchIerc721Event = /*#__PURE__*/ createUseWatchContractEvent({
   abi: ierc721Abi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721Abi}__ and `eventName` set to `"Approval"`
@@ -5213,8 +5213,8 @@ export const useWatchIerc721Event = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchIerc721ApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721Abi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721Abi}__ and `eventName` set to `"ApprovalForAll"`
@@ -5222,8 +5222,8 @@ export const useWatchIerc721ApprovalEvent =
 export const useWatchIerc721ApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721Abi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721Abi}__ and `eventName` set to `"Transfer"`
@@ -5231,15 +5231,15 @@ export const useWatchIerc721ApprovalForAllEvent =
 export const useWatchIerc721TransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721Abi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__
  */
 export const useReadIerc721Metadata = /*#__PURE__*/ createUseReadContract({
   abi: ierc721MetadataAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"balanceOf"`
@@ -5247,8 +5247,8 @@ export const useReadIerc721Metadata = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc721MetadataBalanceOf =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'balanceOf',
-  })
+    functionName: "balanceOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"getApproved"`
@@ -5256,8 +5256,8 @@ export const useReadIerc721MetadataBalanceOf =
 export const useReadIerc721MetadataGetApproved =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'getApproved',
-  })
+    functionName: "getApproved",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"isApprovedForAll"`
@@ -5265,16 +5265,16 @@ export const useReadIerc721MetadataGetApproved =
 export const useReadIerc721MetadataIsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"name"`
  */
 export const useReadIerc721MetadataName = /*#__PURE__*/ createUseReadContract({
   abi: ierc721MetadataAbi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"ownerOf"`
@@ -5282,8 +5282,8 @@ export const useReadIerc721MetadataName = /*#__PURE__*/ createUseReadContract({
 export const useReadIerc721MetadataOwnerOf =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'ownerOf',
-  })
+    functionName: "ownerOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"supportsInterface"`
@@ -5291,15 +5291,15 @@ export const useReadIerc721MetadataOwnerOf =
 export const useReadIerc721MetadataSupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"symbol"`
  */
 export const useReadIerc721MetadataSymbol = /*#__PURE__*/ createUseReadContract(
-  { abi: ierc721MetadataAbi, functionName: 'symbol' },
-)
+  { abi: ierc721MetadataAbi, functionName: "symbol" }
+);
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"tokenURI"`
@@ -5307,15 +5307,15 @@ export const useReadIerc721MetadataSymbol = /*#__PURE__*/ createUseReadContract(
 export const useReadIerc721MetadataTokenUri =
   /*#__PURE__*/ createUseReadContract({
     abi: ierc721MetadataAbi,
-    functionName: 'tokenURI',
-  })
+    functionName: "tokenURI",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721MetadataAbi}__
  */
 export const useWriteIerc721Metadata = /*#__PURE__*/ createUseWriteContract({
   abi: ierc721MetadataAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"approve"`
@@ -5323,8 +5323,8 @@ export const useWriteIerc721Metadata = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIerc721MetadataApprove =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721MetadataAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -5332,8 +5332,8 @@ export const useWriteIerc721MetadataApprove =
 export const useWriteIerc721MetadataSafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721MetadataAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -5341,8 +5341,8 @@ export const useWriteIerc721MetadataSafeTransferFrom =
 export const useWriteIerc721MetadataSetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721MetadataAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"transferFrom"`
@@ -5350,14 +5350,14 @@ export const useWriteIerc721MetadataSetApprovalForAll =
 export const useWriteIerc721MetadataTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721MetadataAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721MetadataAbi}__
  */
 export const useSimulateIerc721Metadata =
-  /*#__PURE__*/ createUseSimulateContract({ abi: ierc721MetadataAbi })
+  /*#__PURE__*/ createUseSimulateContract({ abi: ierc721MetadataAbi });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"approve"`
@@ -5365,8 +5365,8 @@ export const useSimulateIerc721Metadata =
 export const useSimulateIerc721MetadataApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721MetadataAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -5374,8 +5374,8 @@ export const useSimulateIerc721MetadataApprove =
 export const useSimulateIerc721MetadataSafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721MetadataAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -5383,8 +5383,8 @@ export const useSimulateIerc721MetadataSafeTransferFrom =
 export const useSimulateIerc721MetadataSetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721MetadataAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `functionName` set to `"transferFrom"`
@@ -5392,14 +5392,14 @@ export const useSimulateIerc721MetadataSetApprovalForAll =
 export const useSimulateIerc721MetadataTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721MetadataAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721MetadataAbi}__
  */
 export const useWatchIerc721MetadataEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: ierc721MetadataAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: ierc721MetadataAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `eventName` set to `"Approval"`
@@ -5407,8 +5407,8 @@ export const useWatchIerc721MetadataEvent =
 export const useWatchIerc721MetadataApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721MetadataAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `eventName` set to `"ApprovalForAll"`
@@ -5416,8 +5416,8 @@ export const useWatchIerc721MetadataApprovalEvent =
 export const useWatchIerc721MetadataApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721MetadataAbi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ierc721MetadataAbi}__ and `eventName` set to `"Transfer"`
@@ -5425,15 +5425,15 @@ export const useWatchIerc721MetadataApprovalForAllEvent =
 export const useWatchIerc721MetadataTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ierc721MetadataAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721ReceiverAbi}__
  */
 export const useWriteIerc721Receiver = /*#__PURE__*/ createUseWriteContract({
   abi: ierc721ReceiverAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ierc721ReceiverAbi}__ and `functionName` set to `"onERC721Received"`
@@ -5441,14 +5441,14 @@ export const useWriteIerc721Receiver = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIerc721ReceiverOnErc721Received =
   /*#__PURE__*/ createUseWriteContract({
     abi: ierc721ReceiverAbi,
-    functionName: 'onERC721Received',
-  })
+    functionName: "onERC721Received",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721ReceiverAbi}__
  */
 export const useSimulateIerc721Receiver =
-  /*#__PURE__*/ createUseSimulateContract({ abi: ierc721ReceiverAbi })
+  /*#__PURE__*/ createUseSimulateContract({ abi: ierc721ReceiverAbi });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ierc721ReceiverAbi}__ and `functionName` set to `"onERC721Received"`
@@ -5456,53 +5456,53 @@ export const useSimulateIerc721Receiver =
 export const useSimulateIerc721ReceiverOnErc721Received =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ierc721ReceiverAbi,
-    functionName: 'onERC721Received',
-  })
+    functionName: "onERC721Received",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iFactoryAbi}__
  */
 export const useReadIFactory = /*#__PURE__*/ createUseReadContract({
   abi: iFactoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iFactoryAbi}__ and `functionName` set to `"getPool"`
  */
 export const useReadIFactoryGetPool = /*#__PURE__*/ createUseReadContract({
   abi: iFactoryAbi,
-  functionName: 'getPool',
-})
+  functionName: "getPool",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iFactoryAbi}__ and `functionName` set to `"parameters"`
  */
 export const useReadIFactoryParameters = /*#__PURE__*/ createUseReadContract({
   abi: iFactoryAbi,
-  functionName: 'parameters',
-})
+  functionName: "parameters",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iFactoryAbi}__
  */
 export const useWriteIFactory = /*#__PURE__*/ createUseWriteContract({
   abi: iFactoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iFactoryAbi}__ and `functionName` set to `"createPool"`
  */
 export const useWriteIFactoryCreatePool = /*#__PURE__*/ createUseWriteContract({
   abi: iFactoryAbi,
-  functionName: 'createPool',
-})
+  functionName: "createPool",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iFactoryAbi}__
  */
 export const useSimulateIFactory = /*#__PURE__*/ createUseSimulateContract({
   abi: iFactoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iFactoryAbi}__ and `functionName` set to `"createPool"`
@@ -5510,15 +5510,15 @@ export const useSimulateIFactory = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateIFactoryCreatePool =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iFactoryAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iFactoryAbi}__
  */
 export const useWatchIFactoryEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: iFactoryAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iFactoryAbi}__ and `eventName` set to `"PoolCreated"`
@@ -5526,15 +5526,15 @@ export const useWatchIFactoryEvent = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchIFactoryPoolCreatedEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iFactoryAbi,
-    eventName: 'PoolCreated',
-  })
+    eventName: "PoolCreated",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iMintCallbackAbi}__
  */
 export const useWriteIMintCallback = /*#__PURE__*/ createUseWriteContract({
   abi: iMintCallbackAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iMintCallbackAbi}__ and `functionName` set to `"mintCallback"`
@@ -5542,15 +5542,15 @@ export const useWriteIMintCallback = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIMintCallbackMintCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: iMintCallbackAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iMintCallbackAbi}__
  */
 export const useSimulateIMintCallback = /*#__PURE__*/ createUseSimulateContract(
-  { abi: iMintCallbackAbi },
-)
+  { abi: iMintCallbackAbi }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iMintCallbackAbi}__ and `functionName` set to `"mintCallback"`
@@ -5558,31 +5558,31 @@ export const useSimulateIMintCallback = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateIMintCallbackMintCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iMintCallbackAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__
  */
 export const useReadIPool = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"factory"`
  */
 export const useReadIPoolFactory = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'factory',
-})
+  functionName: "factory",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"fee"`
  */
 export const useReadIPoolFee = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'fee',
-})
+  functionName: "fee",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"feeGrowthGlobal0X128"`
@@ -5590,8 +5590,8 @@ export const useReadIPoolFee = /*#__PURE__*/ createUseReadContract({
 export const useReadIPoolFeeGrowthGlobal0X128 =
   /*#__PURE__*/ createUseReadContract({
     abi: iPoolAbi,
-    functionName: 'feeGrowthGlobal0X128',
-  })
+    functionName: "feeGrowthGlobal0X128",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"feeGrowthGlobal1X128"`
@@ -5599,142 +5599,142 @@ export const useReadIPoolFeeGrowthGlobal0X128 =
 export const useReadIPoolFeeGrowthGlobal1X128 =
   /*#__PURE__*/ createUseReadContract({
     abi: iPoolAbi,
-    functionName: 'feeGrowthGlobal1X128',
-  })
+    functionName: "feeGrowthGlobal1X128",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"getPosition"`
  */
 export const useReadIPoolGetPosition = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'getPosition',
-})
+  functionName: "getPosition",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"liquidity"`
  */
 export const useReadIPoolLiquidity = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'liquidity',
-})
+  functionName: "liquidity",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"sqrtPriceX96"`
  */
 export const useReadIPoolSqrtPriceX96 = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'sqrtPriceX96',
-})
+  functionName: "sqrtPriceX96",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"tick"`
  */
 export const useReadIPoolTick = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'tick',
-})
+  functionName: "tick",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"tickLower"`
  */
 export const useReadIPoolTickLower = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'tickLower',
-})
+  functionName: "tickLower",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"tickUpper"`
  */
 export const useReadIPoolTickUpper = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'tickUpper',
-})
+  functionName: "tickUpper",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"token0"`
  */
 export const useReadIPoolToken0 = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'token0',
-})
+  functionName: "token0",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"token1"`
  */
 export const useReadIPoolToken1 = /*#__PURE__*/ createUseReadContract({
   abi: iPoolAbi,
-  functionName: 'token1',
-})
+  functionName: "token1",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__
  */
 export const useWriteIPool = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"burn"`
  */
 export const useWriteIPoolBurn = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"collect"`
  */
 export const useWriteIPoolCollect = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-  functionName: 'collect',
-})
+  functionName: "collect",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"initialize"`
  */
 export const useWriteIPoolInitialize = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-  functionName: 'initialize',
-})
+  functionName: "initialize",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"mint"`
  */
 export const useWriteIPoolMint = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"swap"`
  */
 export const useWriteIPoolSwap = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolAbi,
-  functionName: 'swap',
-})
+  functionName: "swap",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__
  */
 export const useSimulateIPool = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"burn"`
  */
 export const useSimulateIPoolBurn = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolAbi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"collect"`
  */
 export const useSimulateIPoolCollect = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolAbi,
-  functionName: 'collect',
-})
+  functionName: "collect",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"initialize"`
@@ -5742,38 +5742,38 @@ export const useSimulateIPoolCollect = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateIPoolInitialize =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPoolAbi,
-    functionName: 'initialize',
-  })
+    functionName: "initialize",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"mint"`
  */
 export const useSimulateIPoolMint = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolAbi}__ and `functionName` set to `"swap"`
  */
 export const useSimulateIPoolSwap = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolAbi,
-  functionName: 'swap',
-})
+  functionName: "swap",
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolAbi}__
  */
 export const useWatchIPoolEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: iPoolAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolAbi}__ and `eventName` set to `"Burn"`
  */
 export const useWatchIPoolBurnEvent = /*#__PURE__*/ createUseWatchContractEvent(
-  { abi: iPoolAbi, eventName: 'Burn' },
-)
+  { abi: iPoolAbi, eventName: "Burn" }
+);
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolAbi}__ and `eventName` set to `"Collect"`
@@ -5781,29 +5781,29 @@ export const useWatchIPoolBurnEvent = /*#__PURE__*/ createUseWatchContractEvent(
 export const useWatchIPoolCollectEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iPoolAbi,
-    eventName: 'Collect',
-  })
+    eventName: "Collect",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolAbi}__ and `eventName` set to `"Mint"`
  */
 export const useWatchIPoolMintEvent = /*#__PURE__*/ createUseWatchContractEvent(
-  { abi: iPoolAbi, eventName: 'Mint' },
-)
+  { abi: iPoolAbi, eventName: "Mint" }
+);
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolAbi}__ and `eventName` set to `"Swap"`
  */
 export const useWatchIPoolSwapEvent = /*#__PURE__*/ createUseWatchContractEvent(
-  { abi: iPoolAbi, eventName: 'Swap' },
-)
+  { abi: iPoolAbi, eventName: "Swap" }
+);
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolManagerAbi}__
  */
 export const useReadIPoolManager = /*#__PURE__*/ createUseReadContract({
   abi: iPoolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"getAllPools"`
@@ -5811,24 +5811,24 @@ export const useReadIPoolManager = /*#__PURE__*/ createUseReadContract({
 export const useReadIPoolManagerGetAllPools =
   /*#__PURE__*/ createUseReadContract({
     abi: iPoolManagerAbi,
-    functionName: 'getAllPools',
-  })
+    functionName: "getAllPools",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"getPairs"`
  */
 export const useReadIPoolManagerGetPairs = /*#__PURE__*/ createUseReadContract({
   abi: iPoolManagerAbi,
-  functionName: 'getPairs',
-})
+  functionName: "getPairs",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"getPool"`
  */
 export const useReadIPoolManagerGetPool = /*#__PURE__*/ createUseReadContract({
   abi: iPoolManagerAbi,
-  functionName: 'getPool',
-})
+  functionName: "getPool",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"parameters"`
@@ -5836,15 +5836,15 @@ export const useReadIPoolManagerGetPool = /*#__PURE__*/ createUseReadContract({
 export const useReadIPoolManagerParameters =
   /*#__PURE__*/ createUseReadContract({
     abi: iPoolManagerAbi,
-    functionName: 'parameters',
-  })
+    functionName: "parameters",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolManagerAbi}__
  */
 export const useWriteIPoolManager = /*#__PURE__*/ createUseWriteContract({
   abi: iPoolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"createAndInitializePoolIfNecessary"`
@@ -5852,8 +5852,8 @@ export const useWriteIPoolManager = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIPoolManagerCreateAndInitializePoolIfNecessary =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPoolManagerAbi,
-    functionName: 'createAndInitializePoolIfNecessary',
-  })
+    functionName: "createAndInitializePoolIfNecessary",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"createPool"`
@@ -5861,15 +5861,15 @@ export const useWriteIPoolManagerCreateAndInitializePoolIfNecessary =
 export const useWriteIPoolManagerCreatePool =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPoolManagerAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolManagerAbi}__
  */
 export const useSimulateIPoolManager = /*#__PURE__*/ createUseSimulateContract({
   abi: iPoolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"createAndInitializePoolIfNecessary"`
@@ -5877,8 +5877,8 @@ export const useSimulateIPoolManager = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateIPoolManagerCreateAndInitializePoolIfNecessary =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPoolManagerAbi,
-    functionName: 'createAndInitializePoolIfNecessary',
-  })
+    functionName: "createAndInitializePoolIfNecessary",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPoolManagerAbi}__ and `functionName` set to `"createPool"`
@@ -5886,14 +5886,14 @@ export const useSimulateIPoolManagerCreateAndInitializePoolIfNecessary =
 export const useSimulateIPoolManagerCreatePool =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPoolManagerAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolManagerAbi}__
  */
 export const useWatchIPoolManagerEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: iPoolManagerAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: iPoolManagerAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPoolManagerAbi}__ and `eventName` set to `"PoolCreated"`
@@ -5901,15 +5901,15 @@ export const useWatchIPoolManagerEvent =
 export const useWatchIPoolManagerPoolCreatedEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iPoolManagerAbi,
-    eventName: 'PoolCreated',
-  })
+    eventName: "PoolCreated",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__
  */
 export const useReadIPositionManager = /*#__PURE__*/ createUseReadContract({
   abi: iPositionManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"balanceOf"`
@@ -5917,8 +5917,8 @@ export const useReadIPositionManager = /*#__PURE__*/ createUseReadContract({
 export const useReadIPositionManagerBalanceOf =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'balanceOf',
-  })
+    functionName: "balanceOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"getAllPositions"`
@@ -5926,8 +5926,8 @@ export const useReadIPositionManagerBalanceOf =
 export const useReadIPositionManagerGetAllPositions =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'getAllPositions',
-  })
+    functionName: "getAllPositions",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"getApproved"`
@@ -5935,8 +5935,8 @@ export const useReadIPositionManagerGetAllPositions =
 export const useReadIPositionManagerGetApproved =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'getApproved',
-  })
+    functionName: "getApproved",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"isApprovedForAll"`
@@ -5944,8 +5944,8 @@ export const useReadIPositionManagerGetApproved =
 export const useReadIPositionManagerIsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"ownerOf"`
@@ -5953,8 +5953,8 @@ export const useReadIPositionManagerIsApprovedForAll =
 export const useReadIPositionManagerOwnerOf =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'ownerOf',
-  })
+    functionName: "ownerOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"supportsInterface"`
@@ -5962,15 +5962,15 @@ export const useReadIPositionManagerOwnerOf =
 export const useReadIPositionManagerSupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: iPositionManagerAbi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__
  */
 export const useWriteIPositionManager = /*#__PURE__*/ createUseWriteContract({
   abi: iPositionManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"approve"`
@@ -5978,8 +5978,8 @@ export const useWriteIPositionManager = /*#__PURE__*/ createUseWriteContract({
 export const useWriteIPositionManagerApprove =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"burn"`
@@ -5987,8 +5987,8 @@ export const useWriteIPositionManagerApprove =
 export const useWriteIPositionManagerBurn =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'burn',
-  })
+    functionName: "burn",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"collect"`
@@ -5996,8 +5996,8 @@ export const useWriteIPositionManagerBurn =
 export const useWriteIPositionManagerCollect =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'collect',
-  })
+    functionName: "collect",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"mint"`
@@ -6005,8 +6005,8 @@ export const useWriteIPositionManagerCollect =
 export const useWriteIPositionManagerMint =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'mint',
-  })
+    functionName: "mint",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"mintCallback"`
@@ -6014,8 +6014,8 @@ export const useWriteIPositionManagerMint =
 export const useWriteIPositionManagerMintCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -6023,8 +6023,8 @@ export const useWriteIPositionManagerMintCallback =
 export const useWriteIPositionManagerSafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -6032,8 +6032,8 @@ export const useWriteIPositionManagerSafeTransferFrom =
 export const useWriteIPositionManagerSetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"transferFrom"`
@@ -6041,14 +6041,14 @@ export const useWriteIPositionManagerSetApprovalForAll =
 export const useWriteIPositionManagerTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: iPositionManagerAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__
  */
 export const useSimulateIPositionManager =
-  /*#__PURE__*/ createUseSimulateContract({ abi: iPositionManagerAbi })
+  /*#__PURE__*/ createUseSimulateContract({ abi: iPositionManagerAbi });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"approve"`
@@ -6056,8 +6056,8 @@ export const useSimulateIPositionManager =
 export const useSimulateIPositionManagerApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"burn"`
@@ -6065,8 +6065,8 @@ export const useSimulateIPositionManagerApprove =
 export const useSimulateIPositionManagerBurn =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'burn',
-  })
+    functionName: "burn",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"collect"`
@@ -6074,8 +6074,8 @@ export const useSimulateIPositionManagerBurn =
 export const useSimulateIPositionManagerCollect =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'collect',
-  })
+    functionName: "collect",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"mint"`
@@ -6083,8 +6083,8 @@ export const useSimulateIPositionManagerCollect =
 export const useSimulateIPositionManagerMint =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'mint',
-  })
+    functionName: "mint",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"mintCallback"`
@@ -6092,8 +6092,8 @@ export const useSimulateIPositionManagerMint =
 export const useSimulateIPositionManagerMintCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -6101,8 +6101,8 @@ export const useSimulateIPositionManagerMintCallback =
 export const useSimulateIPositionManagerSafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -6110,8 +6110,8 @@ export const useSimulateIPositionManagerSafeTransferFrom =
 export const useSimulateIPositionManagerSetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iPositionManagerAbi}__ and `functionName` set to `"transferFrom"`
@@ -6119,14 +6119,14 @@ export const useSimulateIPositionManagerSetApprovalForAll =
 export const useSimulateIPositionManagerTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iPositionManagerAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPositionManagerAbi}__
  */
 export const useWatchIPositionManagerEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: iPositionManagerAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: iPositionManagerAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPositionManagerAbi}__ and `eventName` set to `"Approval"`
@@ -6134,8 +6134,8 @@ export const useWatchIPositionManagerEvent =
 export const useWatchIPositionManagerApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iPositionManagerAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPositionManagerAbi}__ and `eventName` set to `"ApprovalForAll"`
@@ -6143,8 +6143,8 @@ export const useWatchIPositionManagerApprovalEvent =
 export const useWatchIPositionManagerApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iPositionManagerAbi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iPositionManagerAbi}__ and `eventName` set to `"Transfer"`
@@ -6152,15 +6152,15 @@ export const useWatchIPositionManagerApprovalForAllEvent =
 export const useWatchIPositionManagerTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iPositionManagerAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapCallbackAbi}__
  */
 export const useWriteISwapCallback = /*#__PURE__*/ createUseWriteContract({
   abi: iSwapCallbackAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapCallbackAbi}__ and `functionName` set to `"swapCallback"`
@@ -6168,15 +6168,15 @@ export const useWriteISwapCallback = /*#__PURE__*/ createUseWriteContract({
 export const useWriteISwapCallbackSwapCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapCallbackAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapCallbackAbi}__
  */
 export const useSimulateISwapCallback = /*#__PURE__*/ createUseSimulateContract(
-  { abi: iSwapCallbackAbi },
-)
+  { abi: iSwapCallbackAbi }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapCallbackAbi}__ and `functionName` set to `"swapCallback"`
@@ -6184,15 +6184,15 @@ export const useSimulateISwapCallback = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateISwapCallbackSwapCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapCallbackAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__
  */
 export const useWriteISwapRouter = /*#__PURE__*/ createUseWriteContract({
   abi: iSwapRouterAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"exactInput"`
@@ -6200,8 +6200,8 @@ export const useWriteISwapRouter = /*#__PURE__*/ createUseWriteContract({
 export const useWriteISwapRouterExactInput =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapRouterAbi,
-    functionName: 'exactInput',
-  })
+    functionName: "exactInput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"exactOutput"`
@@ -6209,8 +6209,8 @@ export const useWriteISwapRouterExactInput =
 export const useWriteISwapRouterExactOutput =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapRouterAbi,
-    functionName: 'exactOutput',
-  })
+    functionName: "exactOutput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"quoteExactInput"`
@@ -6218,8 +6218,8 @@ export const useWriteISwapRouterExactOutput =
 export const useWriteISwapRouterQuoteExactInput =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapRouterAbi,
-    functionName: 'quoteExactInput',
-  })
+    functionName: "quoteExactInput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"quoteExactOutput"`
@@ -6227,8 +6227,8 @@ export const useWriteISwapRouterQuoteExactInput =
 export const useWriteISwapRouterQuoteExactOutput =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapRouterAbi,
-    functionName: 'quoteExactOutput',
-  })
+    functionName: "quoteExactOutput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"swapCallback"`
@@ -6236,15 +6236,15 @@ export const useWriteISwapRouterQuoteExactOutput =
 export const useWriteISwapRouterSwapCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: iSwapRouterAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__
  */
 export const useSimulateISwapRouter = /*#__PURE__*/ createUseSimulateContract({
   abi: iSwapRouterAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"exactInput"`
@@ -6252,8 +6252,8 @@ export const useSimulateISwapRouter = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateISwapRouterExactInput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapRouterAbi,
-    functionName: 'exactInput',
-  })
+    functionName: "exactInput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"exactOutput"`
@@ -6261,8 +6261,8 @@ export const useSimulateISwapRouterExactInput =
 export const useSimulateISwapRouterExactOutput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapRouterAbi,
-    functionName: 'exactOutput',
-  })
+    functionName: "exactOutput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"quoteExactInput"`
@@ -6270,8 +6270,8 @@ export const useSimulateISwapRouterExactOutput =
 export const useSimulateISwapRouterQuoteExactInput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapRouterAbi,
-    functionName: 'quoteExactInput',
-  })
+    functionName: "quoteExactInput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"quoteExactOutput"`
@@ -6279,8 +6279,8 @@ export const useSimulateISwapRouterQuoteExactInput =
 export const useSimulateISwapRouterQuoteExactOutput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapRouterAbi,
-    functionName: 'quoteExactOutput',
-  })
+    functionName: "quoteExactOutput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link iSwapRouterAbi}__ and `functionName` set to `"swapCallback"`
@@ -6288,14 +6288,14 @@ export const useSimulateISwapRouterQuoteExactOutput =
 export const useSimulateISwapRouterSwapCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: iSwapRouterAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iSwapRouterAbi}__
  */
 export const useWatchISwapRouterEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: iSwapRouterAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: iSwapRouterAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link iSwapRouterAbi}__ and `eventName` set to `"Swap"`
@@ -6303,31 +6303,31 @@ export const useWatchISwapRouterEvent =
 export const useWatchISwapRouterSwapEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: iSwapRouterAbi,
-    eventName: 'Swap',
-  })
+    eventName: "Swap",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__
  */
 export const useReadMyToken = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadMyTokenBalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"getApproved"`
  */
 export const useReadMyTokenGetApproved = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'getApproved',
-})
+  functionName: "getApproved",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"isApprovedForAll"`
@@ -6335,32 +6335,32 @@ export const useReadMyTokenGetApproved = /*#__PURE__*/ createUseReadContract({
 export const useReadMyTokenIsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: myTokenAbi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"name"`
  */
 export const useReadMyTokenName = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"owner"`
  */
 export const useReadMyTokenOwner = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'owner',
-})
+  functionName: "owner",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"ownerOf"`
  */
 export const useReadMyTokenOwnerOf = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'ownerOf',
-})
+  functionName: "ownerOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"supportsInterface"`
@@ -6368,47 +6368,47 @@ export const useReadMyTokenOwnerOf = /*#__PURE__*/ createUseReadContract({
 export const useReadMyTokenSupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: myTokenAbi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"symbol"`
  */
 export const useReadMyTokenSymbol = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"tokenURI"`
  */
 export const useReadMyTokenTokenUri = /*#__PURE__*/ createUseReadContract({
   abi: myTokenAbi,
-  functionName: 'tokenURI',
-})
+  functionName: "tokenURI",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__
  */
 export const useWriteMyToken = /*#__PURE__*/ createUseWriteContract({
   abi: myTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"approve"`
  */
 export const useWriteMyTokenApprove = /*#__PURE__*/ createUseWriteContract({
   abi: myTokenAbi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"mint"`
  */
 export const useWriteMyTokenMint = /*#__PURE__*/ createUseWriteContract({
   abi: myTokenAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"renounceOwnership"`
@@ -6416,8 +6416,8 @@ export const useWriteMyTokenMint = /*#__PURE__*/ createUseWriteContract({
 export const useWriteMyTokenRenounceOwnership =
   /*#__PURE__*/ createUseWriteContract({
     abi: myTokenAbi,
-    functionName: 'renounceOwnership',
-  })
+    functionName: "renounceOwnership",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -6425,8 +6425,8 @@ export const useWriteMyTokenRenounceOwnership =
 export const useWriteMyTokenSafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: myTokenAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -6434,15 +6434,15 @@ export const useWriteMyTokenSafeTransferFrom =
 export const useWriteMyTokenSetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: myTokenAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"transferFrom"`
  */
 export const useWriteMyTokenTransferFrom = /*#__PURE__*/ createUseWriteContract(
-  { abi: myTokenAbi, functionName: 'transferFrom' },
-)
+  { abi: myTokenAbi, functionName: "transferFrom" }
+);
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"transferOwnership"`
@@ -6450,15 +6450,15 @@ export const useWriteMyTokenTransferFrom = /*#__PURE__*/ createUseWriteContract(
 export const useWriteMyTokenTransferOwnership =
   /*#__PURE__*/ createUseWriteContract({
     abi: myTokenAbi,
-    functionName: 'transferOwnership',
-  })
+    functionName: "transferOwnership",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__
  */
 export const useSimulateMyToken = /*#__PURE__*/ createUseSimulateContract({
   abi: myTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"approve"`
@@ -6466,16 +6466,16 @@ export const useSimulateMyToken = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateMyTokenApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"mint"`
  */
 export const useSimulateMyTokenMint = /*#__PURE__*/ createUseSimulateContract({
   abi: myTokenAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"renounceOwnership"`
@@ -6483,8 +6483,8 @@ export const useSimulateMyTokenMint = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateMyTokenRenounceOwnership =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'renounceOwnership',
-  })
+    functionName: "renounceOwnership",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -6492,8 +6492,8 @@ export const useSimulateMyTokenRenounceOwnership =
 export const useSimulateMyTokenSafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -6501,8 +6501,8 @@ export const useSimulateMyTokenSafeTransferFrom =
 export const useSimulateMyTokenSetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"transferFrom"`
@@ -6510,8 +6510,8 @@ export const useSimulateMyTokenSetApprovalForAll =
 export const useSimulateMyTokenTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link myTokenAbi}__ and `functionName` set to `"transferOwnership"`
@@ -6519,15 +6519,15 @@ export const useSimulateMyTokenTransferFrom =
 export const useSimulateMyTokenTransferOwnership =
   /*#__PURE__*/ createUseSimulateContract({
     abi: myTokenAbi,
-    functionName: 'transferOwnership',
-  })
+    functionName: "transferOwnership",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link myTokenAbi}__
  */
 export const useWatchMyTokenEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: myTokenAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link myTokenAbi}__ and `eventName` set to `"Approval"`
@@ -6535,8 +6535,8 @@ export const useWatchMyTokenEvent = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchMyTokenApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: myTokenAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link myTokenAbi}__ and `eventName` set to `"ApprovalForAll"`
@@ -6544,8 +6544,8 @@ export const useWatchMyTokenApprovalEvent =
 export const useWatchMyTokenApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: myTokenAbi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link myTokenAbi}__ and `eventName` set to `"OwnershipTransferred"`
@@ -6553,8 +6553,8 @@ export const useWatchMyTokenApprovalForAllEvent =
 export const useWatchMyTokenOwnershipTransferredEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: myTokenAbi,
-    eventName: 'OwnershipTransferred',
-  })
+    eventName: "OwnershipTransferred",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link myTokenAbi}__ and `eventName` set to `"Transfer"`
@@ -6562,30 +6562,30 @@ export const useWatchMyTokenOwnershipTransferredEvent =
 export const useWatchMyTokenTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: myTokenAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ownableAbi}__
  */
 export const useReadOwnable = /*#__PURE__*/ createUseReadContract({
   abi: ownableAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link ownableAbi}__ and `functionName` set to `"owner"`
  */
 export const useReadOwnableOwner = /*#__PURE__*/ createUseReadContract({
   abi: ownableAbi,
-  functionName: 'owner',
-})
+  functionName: "owner",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ownableAbi}__
  */
 export const useWriteOwnable = /*#__PURE__*/ createUseWriteContract({
   abi: ownableAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ownableAbi}__ and `functionName` set to `"renounceOwnership"`
@@ -6593,8 +6593,8 @@ export const useWriteOwnable = /*#__PURE__*/ createUseWriteContract({
 export const useWriteOwnableRenounceOwnership =
   /*#__PURE__*/ createUseWriteContract({
     abi: ownableAbi,
-    functionName: 'renounceOwnership',
-  })
+    functionName: "renounceOwnership",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link ownableAbi}__ and `functionName` set to `"transferOwnership"`
@@ -6602,15 +6602,15 @@ export const useWriteOwnableRenounceOwnership =
 export const useWriteOwnableTransferOwnership =
   /*#__PURE__*/ createUseWriteContract({
     abi: ownableAbi,
-    functionName: 'transferOwnership',
-  })
+    functionName: "transferOwnership",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ownableAbi}__
  */
 export const useSimulateOwnable = /*#__PURE__*/ createUseSimulateContract({
   abi: ownableAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ownableAbi}__ and `functionName` set to `"renounceOwnership"`
@@ -6618,8 +6618,8 @@ export const useSimulateOwnable = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateOwnableRenounceOwnership =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ownableAbi,
-    functionName: 'renounceOwnership',
-  })
+    functionName: "renounceOwnership",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link ownableAbi}__ and `functionName` set to `"transferOwnership"`
@@ -6627,15 +6627,15 @@ export const useSimulateOwnableRenounceOwnership =
 export const useSimulateOwnableTransferOwnership =
   /*#__PURE__*/ createUseSimulateContract({
     abi: ownableAbi,
-    functionName: 'transferOwnership',
-  })
+    functionName: "transferOwnership",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ownableAbi}__
  */
 export const useWatchOwnableEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: ownableAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link ownableAbi}__ and `eventName` set to `"OwnershipTransferred"`
@@ -6643,29 +6643,31 @@ export const useWatchOwnableEvent = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchOwnableOwnershipTransferredEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: ownableAbi,
-    eventName: 'OwnershipTransferred',
-  })
+    eventName: "OwnershipTransferred",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__
  */
-export const useReadPool = /*#__PURE__*/ createUseReadContract({ abi: poolAbi })
+export const useReadPool = /*#__PURE__*/ createUseReadContract({
+  abi: poolAbi,
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"factory"`
  */
 export const useReadPoolFactory = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'factory',
-})
+  functionName: "factory",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"fee"`
  */
 export const useReadPoolFee = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'fee',
-})
+  functionName: "fee",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"feeGrowthGlobal0X128"`
@@ -6673,8 +6675,8 @@ export const useReadPoolFee = /*#__PURE__*/ createUseReadContract({
 export const useReadPoolFeeGrowthGlobal0X128 =
   /*#__PURE__*/ createUseReadContract({
     abi: poolAbi,
-    functionName: 'feeGrowthGlobal0X128',
-  })
+    functionName: "feeGrowthGlobal0X128",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"feeGrowthGlobal1X128"`
@@ -6682,150 +6684,150 @@ export const useReadPoolFeeGrowthGlobal0X128 =
 export const useReadPoolFeeGrowthGlobal1X128 =
   /*#__PURE__*/ createUseReadContract({
     abi: poolAbi,
-    functionName: 'feeGrowthGlobal1X128',
-  })
+    functionName: "feeGrowthGlobal1X128",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"getPosition"`
  */
 export const useReadPoolGetPosition = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'getPosition',
-})
+  functionName: "getPosition",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"liquidity"`
  */
 export const useReadPoolLiquidity = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'liquidity',
-})
+  functionName: "liquidity",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"positions"`
  */
 export const useReadPoolPositions = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'positions',
-})
+  functionName: "positions",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"sqrtPriceX96"`
  */
 export const useReadPoolSqrtPriceX96 = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'sqrtPriceX96',
-})
+  functionName: "sqrtPriceX96",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"tick"`
  */
 export const useReadPoolTick = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'tick',
-})
+  functionName: "tick",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"tickLower"`
  */
 export const useReadPoolTickLower = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'tickLower',
-})
+  functionName: "tickLower",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"tickUpper"`
  */
 export const useReadPoolTickUpper = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'tickUpper',
-})
+  functionName: "tickUpper",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"token0"`
  */
 export const useReadPoolToken0 = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'token0',
-})
+  functionName: "token0",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"token1"`
  */
 export const useReadPoolToken1 = /*#__PURE__*/ createUseReadContract({
   abi: poolAbi,
-  functionName: 'token1',
-})
+  functionName: "token1",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__
  */
 export const useWritePool = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"burn"`
  */
 export const useWritePoolBurn = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"collect"`
  */
 export const useWritePoolCollect = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-  functionName: 'collect',
-})
+  functionName: "collect",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"initialize"`
  */
 export const useWritePoolInitialize = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-  functionName: 'initialize',
-})
+  functionName: "initialize",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"mint"`
  */
 export const useWritePoolMint = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"swap"`
  */
 export const useWritePoolSwap = /*#__PURE__*/ createUseWriteContract({
   abi: poolAbi,
-  functionName: 'swap',
-})
+  functionName: "swap",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__
  */
 export const useSimulatePool = /*#__PURE__*/ createUseSimulateContract({
   abi: poolAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"burn"`
  */
 export const useSimulatePoolBurn = /*#__PURE__*/ createUseSimulateContract({
   abi: poolAbi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"collect"`
  */
 export const useSimulatePoolCollect = /*#__PURE__*/ createUseSimulateContract({
   abi: poolAbi,
-  functionName: 'collect',
-})
+  functionName: "collect",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"initialize"`
@@ -6833,39 +6835,39 @@ export const useSimulatePoolCollect = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulatePoolInitialize =
   /*#__PURE__*/ createUseSimulateContract({
     abi: poolAbi,
-    functionName: 'initialize',
-  })
+    functionName: "initialize",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"mint"`
  */
 export const useSimulatePoolMint = /*#__PURE__*/ createUseSimulateContract({
   abi: poolAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolAbi}__ and `functionName` set to `"swap"`
  */
 export const useSimulatePoolSwap = /*#__PURE__*/ createUseSimulateContract({
   abi: poolAbi,
-  functionName: 'swap',
-})
+  functionName: "swap",
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolAbi}__
  */
 export const useWatchPoolEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: poolAbi,
-})
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolAbi}__ and `eventName` set to `"Burn"`
  */
 export const useWatchPoolBurnEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: poolAbi,
-  eventName: 'Burn',
-})
+  eventName: "Burn",
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolAbi}__ and `eventName` set to `"Collect"`
@@ -6873,31 +6875,31 @@ export const useWatchPoolBurnEvent = /*#__PURE__*/ createUseWatchContractEvent({
 export const useWatchPoolCollectEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: poolAbi,
-    eventName: 'Collect',
-  })
+    eventName: "Collect",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolAbi}__ and `eventName` set to `"Mint"`
  */
 export const useWatchPoolMintEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: poolAbi,
-  eventName: 'Mint',
-})
+  eventName: "Mint",
+});
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolAbi}__ and `eventName` set to `"Swap"`
  */
 export const useWatchPoolSwapEvent = /*#__PURE__*/ createUseWatchContractEvent({
   abi: poolAbi,
-  eventName: 'Swap',
-})
+  eventName: "Swap",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__
  */
 export const useReadPoolManager = /*#__PURE__*/ createUseReadContract({
   abi: poolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"getAllPools"`
@@ -6905,54 +6907,54 @@ export const useReadPoolManager = /*#__PURE__*/ createUseReadContract({
 export const useReadPoolManagerGetAllPools =
   /*#__PURE__*/ createUseReadContract({
     abi: poolManagerAbi,
-    functionName: 'getAllPools',
-  })
+    functionName: "getAllPools",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"getPairs"`
  */
 export const useReadPoolManagerGetPairs = /*#__PURE__*/ createUseReadContract({
   abi: poolManagerAbi,
-  functionName: 'getPairs',
-})
+  functionName: "getPairs",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"getPool"`
  */
 export const useReadPoolManagerGetPool = /*#__PURE__*/ createUseReadContract({
   abi: poolManagerAbi,
-  functionName: 'getPool',
-})
+  functionName: "getPool",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"pairs"`
  */
 export const useReadPoolManagerPairs = /*#__PURE__*/ createUseReadContract({
   abi: poolManagerAbi,
-  functionName: 'pairs',
-})
+  functionName: "pairs",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"parameters"`
  */
 export const useReadPoolManagerParameters = /*#__PURE__*/ createUseReadContract(
-  { abi: poolManagerAbi, functionName: 'parameters' },
-)
+  { abi: poolManagerAbi, functionName: "parameters" }
+);
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"pools"`
  */
 export const useReadPoolManagerPools = /*#__PURE__*/ createUseReadContract({
   abi: poolManagerAbi,
-  functionName: 'pools',
-})
+  functionName: "pools",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolManagerAbi}__
  */
 export const useWritePoolManager = /*#__PURE__*/ createUseWriteContract({
   abi: poolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"createAndInitializePoolIfNecessary"`
@@ -6960,8 +6962,8 @@ export const useWritePoolManager = /*#__PURE__*/ createUseWriteContract({
 export const useWritePoolManagerCreateAndInitializePoolIfNecessary =
   /*#__PURE__*/ createUseWriteContract({
     abi: poolManagerAbi,
-    functionName: 'createAndInitializePoolIfNecessary',
-  })
+    functionName: "createAndInitializePoolIfNecessary",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"createPool"`
@@ -6969,15 +6971,15 @@ export const useWritePoolManagerCreateAndInitializePoolIfNecessary =
 export const useWritePoolManagerCreatePool =
   /*#__PURE__*/ createUseWriteContract({
     abi: poolManagerAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolManagerAbi}__
  */
 export const useSimulatePoolManager = /*#__PURE__*/ createUseSimulateContract({
   abi: poolManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"createAndInitializePoolIfNecessary"`
@@ -6985,8 +6987,8 @@ export const useSimulatePoolManager = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulatePoolManagerCreateAndInitializePoolIfNecessary =
   /*#__PURE__*/ createUseSimulateContract({
     abi: poolManagerAbi,
-    functionName: 'createAndInitializePoolIfNecessary',
-  })
+    functionName: "createAndInitializePoolIfNecessary",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link poolManagerAbi}__ and `functionName` set to `"createPool"`
@@ -6994,14 +6996,14 @@ export const useSimulatePoolManagerCreateAndInitializePoolIfNecessary =
 export const useSimulatePoolManagerCreatePool =
   /*#__PURE__*/ createUseSimulateContract({
     abi: poolManagerAbi,
-    functionName: 'createPool',
-  })
+    functionName: "createPool",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolManagerAbi}__
  */
 export const useWatchPoolManagerEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: poolManagerAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: poolManagerAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link poolManagerAbi}__ and `eventName` set to `"PoolCreated"`
@@ -7009,15 +7011,15 @@ export const useWatchPoolManagerEvent =
 export const useWatchPoolManagerPoolCreatedEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: poolManagerAbi,
-    eventName: 'PoolCreated',
-  })
+    eventName: "PoolCreated",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__
  */
 export const useReadPositionManager = /*#__PURE__*/ createUseReadContract({
   abi: positionManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"balanceOf"`
@@ -7025,8 +7027,8 @@ export const useReadPositionManager = /*#__PURE__*/ createUseReadContract({
 export const useReadPositionManagerBalanceOf =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'balanceOf',
-  })
+    functionName: "balanceOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"getAllPositions"`
@@ -7034,8 +7036,8 @@ export const useReadPositionManagerBalanceOf =
 export const useReadPositionManagerGetAllPositions =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'getAllPositions',
-  })
+    functionName: "getAllPositions",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"getApproved"`
@@ -7043,8 +7045,8 @@ export const useReadPositionManagerGetAllPositions =
 export const useReadPositionManagerGetApproved =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'getApproved',
-  })
+    functionName: "getApproved",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"getSender"`
@@ -7052,8 +7054,8 @@ export const useReadPositionManagerGetApproved =
 export const useReadPositionManagerGetSender =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'getSender',
-  })
+    functionName: "getSender",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"isApprovedForAll"`
@@ -7061,16 +7063,16 @@ export const useReadPositionManagerGetSender =
 export const useReadPositionManagerIsApprovedForAll =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'isApprovedForAll',
-  })
+    functionName: "isApprovedForAll",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"name"`
  */
 export const useReadPositionManagerName = /*#__PURE__*/ createUseReadContract({
   abi: positionManagerAbi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"ownerOf"`
@@ -7078,8 +7080,8 @@ export const useReadPositionManagerName = /*#__PURE__*/ createUseReadContract({
 export const useReadPositionManagerOwnerOf =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'ownerOf',
-  })
+    functionName: "ownerOf",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"poolManager"`
@@ -7087,8 +7089,8 @@ export const useReadPositionManagerOwnerOf =
 export const useReadPositionManagerPoolManager =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'poolManager',
-  })
+    functionName: "poolManager",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"positions"`
@@ -7096,8 +7098,8 @@ export const useReadPositionManagerPoolManager =
 export const useReadPositionManagerPositions =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'positions',
-  })
+    functionName: "positions",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"supportsInterface"`
@@ -7105,15 +7107,15 @@ export const useReadPositionManagerPositions =
 export const useReadPositionManagerSupportsInterface =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'supportsInterface',
-  })
+    functionName: "supportsInterface",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"symbol"`
  */
 export const useReadPositionManagerSymbol = /*#__PURE__*/ createUseReadContract(
-  { abi: positionManagerAbi, functionName: 'symbol' },
-)
+  { abi: positionManagerAbi, functionName: "symbol" }
+);
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"tokenURI"`
@@ -7121,15 +7123,15 @@ export const useReadPositionManagerSymbol = /*#__PURE__*/ createUseReadContract(
 export const useReadPositionManagerTokenUri =
   /*#__PURE__*/ createUseReadContract({
     abi: positionManagerAbi,
-    functionName: 'tokenURI',
-  })
+    functionName: "tokenURI",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__
  */
 export const useWritePositionManager = /*#__PURE__*/ createUseWriteContract({
   abi: positionManagerAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"approve"`
@@ -7137,15 +7139,15 @@ export const useWritePositionManager = /*#__PURE__*/ createUseWriteContract({
 export const useWritePositionManagerApprove =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"burn"`
  */
 export const useWritePositionManagerBurn = /*#__PURE__*/ createUseWriteContract(
-  { abi: positionManagerAbi, functionName: 'burn' },
-)
+  { abi: positionManagerAbi, functionName: "burn" }
+);
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"collect"`
@@ -7153,15 +7155,15 @@ export const useWritePositionManagerBurn = /*#__PURE__*/ createUseWriteContract(
 export const useWritePositionManagerCollect =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'collect',
-  })
+    functionName: "collect",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"mint"`
  */
 export const useWritePositionManagerMint = /*#__PURE__*/ createUseWriteContract(
-  { abi: positionManagerAbi, functionName: 'mint' },
-)
+  { abi: positionManagerAbi, functionName: "mint" }
+);
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"mintCallback"`
@@ -7169,8 +7171,8 @@ export const useWritePositionManagerMint = /*#__PURE__*/ createUseWriteContract(
 export const useWritePositionManagerMintCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -7178,8 +7180,8 @@ export const useWritePositionManagerMintCallback =
 export const useWritePositionManagerSafeTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -7187,8 +7189,8 @@ export const useWritePositionManagerSafeTransferFrom =
 export const useWritePositionManagerSetApprovalForAll =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"transferFrom"`
@@ -7196,14 +7198,14 @@ export const useWritePositionManagerSetApprovalForAll =
 export const useWritePositionManagerTransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: positionManagerAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__
  */
 export const useSimulatePositionManager =
-  /*#__PURE__*/ createUseSimulateContract({ abi: positionManagerAbi })
+  /*#__PURE__*/ createUseSimulateContract({ abi: positionManagerAbi });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"approve"`
@@ -7211,8 +7213,8 @@ export const useSimulatePositionManager =
 export const useSimulatePositionManagerApprove =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"burn"`
@@ -7220,8 +7222,8 @@ export const useSimulatePositionManagerApprove =
 export const useSimulatePositionManagerBurn =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'burn',
-  })
+    functionName: "burn",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"collect"`
@@ -7229,8 +7231,8 @@ export const useSimulatePositionManagerBurn =
 export const useSimulatePositionManagerCollect =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'collect',
-  })
+    functionName: "collect",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"mint"`
@@ -7238,8 +7240,8 @@ export const useSimulatePositionManagerCollect =
 export const useSimulatePositionManagerMint =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'mint',
-  })
+    functionName: "mint",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"mintCallback"`
@@ -7247,8 +7249,8 @@ export const useSimulatePositionManagerMint =
 export const useSimulatePositionManagerMintCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"safeTransferFrom"`
@@ -7256,8 +7258,8 @@ export const useSimulatePositionManagerMintCallback =
 export const useSimulatePositionManagerSafeTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'safeTransferFrom',
-  })
+    functionName: "safeTransferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"setApprovalForAll"`
@@ -7265,8 +7267,8 @@ export const useSimulatePositionManagerSafeTransferFrom =
 export const useSimulatePositionManagerSetApprovalForAll =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'setApprovalForAll',
-  })
+    functionName: "setApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link positionManagerAbi}__ and `functionName` set to `"transferFrom"`
@@ -7274,14 +7276,14 @@ export const useSimulatePositionManagerSetApprovalForAll =
 export const useSimulatePositionManagerTransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: positionManagerAbi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link positionManagerAbi}__
  */
 export const useWatchPositionManagerEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: positionManagerAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: positionManagerAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link positionManagerAbi}__ and `eventName` set to `"Approval"`
@@ -7289,8 +7291,8 @@ export const useWatchPositionManagerEvent =
 export const useWatchPositionManagerApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: positionManagerAbi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link positionManagerAbi}__ and `eventName` set to `"ApprovalForAll"`
@@ -7298,8 +7300,8 @@ export const useWatchPositionManagerApprovalEvent =
 export const useWatchPositionManagerApprovalForAllEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: positionManagerAbi,
-    eventName: 'ApprovalForAll',
-  })
+    eventName: "ApprovalForAll",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link positionManagerAbi}__ and `eventName` set to `"Transfer"`
@@ -7307,29 +7309,29 @@ export const useWatchPositionManagerApprovalForAllEvent =
 export const useWatchPositionManagerTransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: positionManagerAbi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link swapRouterAbi}__
  */
 export const useReadSwapRouter = /*#__PURE__*/ createUseReadContract({
   abi: swapRouterAbi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"poolManager"`
  */
 export const useReadSwapRouterPoolManager = /*#__PURE__*/ createUseReadContract(
-  { abi: swapRouterAbi, functionName: 'poolManager' },
-)
+  { abi: swapRouterAbi, functionName: "poolManager" }
+);
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__
  */
 export const useWriteSwapRouter = /*#__PURE__*/ createUseWriteContract({
   abi: swapRouterAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"exactInput"`
@@ -7337,8 +7339,8 @@ export const useWriteSwapRouter = /*#__PURE__*/ createUseWriteContract({
 export const useWriteSwapRouterExactInput =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'exactInput',
-  })
+    functionName: "exactInput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"exactOutput"`
@@ -7346,8 +7348,8 @@ export const useWriteSwapRouterExactInput =
 export const useWriteSwapRouterExactOutput =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'exactOutput',
-  })
+    functionName: "exactOutput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"quoteExactInput"`
@@ -7355,8 +7357,8 @@ export const useWriteSwapRouterExactOutput =
 export const useWriteSwapRouterQuoteExactInput =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'quoteExactInput',
-  })
+    functionName: "quoteExactInput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"quoteExactOutput"`
@@ -7364,8 +7366,8 @@ export const useWriteSwapRouterQuoteExactInput =
 export const useWriteSwapRouterQuoteExactOutput =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'quoteExactOutput',
-  })
+    functionName: "quoteExactOutput",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"swapCallback"`
@@ -7373,8 +7375,8 @@ export const useWriteSwapRouterQuoteExactOutput =
 export const useWriteSwapRouterSwapCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"swapInPool"`
@@ -7382,15 +7384,15 @@ export const useWriteSwapRouterSwapCallback =
 export const useWriteSwapRouterSwapInPool =
   /*#__PURE__*/ createUseWriteContract({
     abi: swapRouterAbi,
-    functionName: 'swapInPool',
-  })
+    functionName: "swapInPool",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__
  */
 export const useSimulateSwapRouter = /*#__PURE__*/ createUseSimulateContract({
   abi: swapRouterAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"exactInput"`
@@ -7398,8 +7400,8 @@ export const useSimulateSwapRouter = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateSwapRouterExactInput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'exactInput',
-  })
+    functionName: "exactInput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"exactOutput"`
@@ -7407,8 +7409,8 @@ export const useSimulateSwapRouterExactInput =
 export const useSimulateSwapRouterExactOutput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'exactOutput',
-  })
+    functionName: "exactOutput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"quoteExactInput"`
@@ -7416,8 +7418,8 @@ export const useSimulateSwapRouterExactOutput =
 export const useSimulateSwapRouterQuoteExactInput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'quoteExactInput',
-  })
+    functionName: "quoteExactInput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"quoteExactOutput"`
@@ -7425,8 +7427,8 @@ export const useSimulateSwapRouterQuoteExactInput =
 export const useSimulateSwapRouterQuoteExactOutput =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'quoteExactOutput',
-  })
+    functionName: "quoteExactOutput",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"swapCallback"`
@@ -7434,8 +7436,8 @@ export const useSimulateSwapRouterQuoteExactOutput =
 export const useSimulateSwapRouterSwapCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link swapRouterAbi}__ and `functionName` set to `"swapInPool"`
@@ -7443,14 +7445,14 @@ export const useSimulateSwapRouterSwapCallback =
 export const useSimulateSwapRouterSwapInPool =
   /*#__PURE__*/ createUseSimulateContract({
     abi: swapRouterAbi,
-    functionName: 'swapInPool',
-  })
+    functionName: "swapInPool",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link swapRouterAbi}__
  */
 export const useWatchSwapRouterEvent =
-  /*#__PURE__*/ createUseWatchContractEvent({ abi: swapRouterAbi })
+  /*#__PURE__*/ createUseWatchContractEvent({ abi: swapRouterAbi });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link swapRouterAbi}__ and `eventName` set to `"Swap"`
@@ -7458,102 +7460,102 @@ export const useWatchSwapRouterEvent =
 export const useWatchSwapRouterSwapEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: swapRouterAbi,
-    eventName: 'Swap',
-  })
+    eventName: "Swap",
+  });
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__
  */
 export const useReadTestErc20 = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"allowance"`
  */
 export const useReadTestErc20Allowance = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'allowance',
-})
+  functionName: "allowance",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"balanceOf"`
  */
 export const useReadTestErc20BalanceOf = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'balanceOf',
-})
+  functionName: "balanceOf",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"decimals"`
  */
 export const useReadTestErc20Decimals = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'decimals',
-})
+  functionName: "decimals",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"name"`
  */
 export const useReadTestErc20Name = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'name',
-})
+  functionName: "name",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"symbol"`
  */
 export const useReadTestErc20Symbol = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'symbol',
-})
+  functionName: "symbol",
+});
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"totalSupply"`
  */
 export const useReadTestErc20TotalSupply = /*#__PURE__*/ createUseReadContract({
   abi: testErc20Abi,
-  functionName: 'totalSupply',
-})
+  functionName: "totalSupply",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__
  */
 export const useWriteTestErc20 = /*#__PURE__*/ createUseWriteContract({
   abi: testErc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"approve"`
  */
 export const useWriteTestErc20Approve = /*#__PURE__*/ createUseWriteContract({
   abi: testErc20Abi,
-  functionName: 'approve',
-})
+  functionName: "approve",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"burn"`
  */
 export const useWriteTestErc20Burn = /*#__PURE__*/ createUseWriteContract({
   abi: testErc20Abi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"mint"`
  */
 export const useWriteTestErc20Mint = /*#__PURE__*/ createUseWriteContract({
   abi: testErc20Abi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"transfer"`
  */
 export const useWriteTestErc20Transfer = /*#__PURE__*/ createUseWriteContract({
   abi: testErc20Abi,
-  functionName: 'transfer',
-})
+  functionName: "transfer",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"transferFrom"`
@@ -7561,15 +7563,15 @@ export const useWriteTestErc20Transfer = /*#__PURE__*/ createUseWriteContract({
 export const useWriteTestErc20TransferFrom =
   /*#__PURE__*/ createUseWriteContract({
     abi: testErc20Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__
  */
 export const useSimulateTestErc20 = /*#__PURE__*/ createUseSimulateContract({
   abi: testErc20Abi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"approve"`
@@ -7577,22 +7579,22 @@ export const useSimulateTestErc20 = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateTestErc20Approve =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testErc20Abi,
-    functionName: 'approve',
-  })
+    functionName: "approve",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"burn"`
  */
 export const useSimulateTestErc20Burn = /*#__PURE__*/ createUseSimulateContract(
-  { abi: testErc20Abi, functionName: 'burn' },
-)
+  { abi: testErc20Abi, functionName: "burn" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"mint"`
  */
 export const useSimulateTestErc20Mint = /*#__PURE__*/ createUseSimulateContract(
-  { abi: testErc20Abi, functionName: 'mint' },
-)
+  { abi: testErc20Abi, functionName: "mint" }
+);
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"transfer"`
@@ -7600,8 +7602,8 @@ export const useSimulateTestErc20Mint = /*#__PURE__*/ createUseSimulateContract(
 export const useSimulateTestErc20Transfer =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testErc20Abi,
-    functionName: 'transfer',
-  })
+    functionName: "transfer",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testErc20Abi}__ and `functionName` set to `"transferFrom"`
@@ -7609,15 +7611,15 @@ export const useSimulateTestErc20Transfer =
 export const useSimulateTestErc20TransferFrom =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testErc20Abi,
-    functionName: 'transferFrom',
-  })
+    functionName: "transferFrom",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link testErc20Abi}__
  */
 export const useWatchTestErc20Event = /*#__PURE__*/ createUseWatchContractEvent(
-  { abi: testErc20Abi },
-)
+  { abi: testErc20Abi }
+);
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link testErc20Abi}__ and `eventName` set to `"Approval"`
@@ -7625,8 +7627,8 @@ export const useWatchTestErc20Event = /*#__PURE__*/ createUseWatchContractEvent(
 export const useWatchTestErc20ApprovalEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: testErc20Abi,
-    eventName: 'Approval',
-  })
+    eventName: "Approval",
+  });
 
 /**
  * Wraps __{@link useWatchContractEvent}__ with `abi` set to __{@link testErc20Abi}__ and `eventName` set to `"Transfer"`
@@ -7634,39 +7636,39 @@ export const useWatchTestErc20ApprovalEvent =
 export const useWatchTestErc20TransferEvent =
   /*#__PURE__*/ createUseWatchContractEvent({
     abi: testErc20Abi,
-    eventName: 'Transfer',
-  })
+    eventName: "Transfer",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testPoolLpAbi}__
  */
 export const useWriteTestPoolLp = /*#__PURE__*/ createUseWriteContract({
   abi: testPoolLpAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"burn"`
  */
 export const useWriteTestPoolLpBurn = /*#__PURE__*/ createUseWriteContract({
   abi: testPoolLpAbi,
-  functionName: 'burn',
-})
+  functionName: "burn",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"collect"`
  */
 export const useWriteTestPoolLpCollect = /*#__PURE__*/ createUseWriteContract({
   abi: testPoolLpAbi,
-  functionName: 'collect',
-})
+  functionName: "collect",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"mint"`
  */
 export const useWriteTestPoolLpMint = /*#__PURE__*/ createUseWriteContract({
   abi: testPoolLpAbi,
-  functionName: 'mint',
-})
+  functionName: "mint",
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"mintCallback"`
@@ -7674,15 +7676,15 @@ export const useWriteTestPoolLpMint = /*#__PURE__*/ createUseWriteContract({
 export const useWriteTestPoolLpMintCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: testPoolLpAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testPoolLpAbi}__
  */
 export const useSimulateTestPoolLp = /*#__PURE__*/ createUseSimulateContract({
   abi: testPoolLpAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"burn"`
@@ -7690,8 +7692,8 @@ export const useSimulateTestPoolLp = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateTestPoolLpBurn =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testPoolLpAbi,
-    functionName: 'burn',
-  })
+    functionName: "burn",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"collect"`
@@ -7699,8 +7701,8 @@ export const useSimulateTestPoolLpBurn =
 export const useSimulateTestPoolLpCollect =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testPoolLpAbi,
-    functionName: 'collect',
-  })
+    functionName: "collect",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"mint"`
@@ -7708,8 +7710,8 @@ export const useSimulateTestPoolLpCollect =
 export const useSimulateTestPoolLpMint =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testPoolLpAbi,
-    functionName: 'mint',
-  })
+    functionName: "mint",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testPoolLpAbi}__ and `functionName` set to `"mintCallback"`
@@ -7717,15 +7719,15 @@ export const useSimulateTestPoolLpMint =
 export const useSimulateTestPoolLpMintCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testPoolLpAbi,
-    functionName: 'mintCallback',
-  })
+    functionName: "mintCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testSwapAbi}__
  */
 export const useWriteTestSwap = /*#__PURE__*/ createUseWriteContract({
   abi: testSwapAbi,
-})
+});
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testSwapAbi}__ and `functionName` set to `"swapCallback"`
@@ -7733,23 +7735,23 @@ export const useWriteTestSwap = /*#__PURE__*/ createUseWriteContract({
 export const useWriteTestSwapSwapCallback =
   /*#__PURE__*/ createUseWriteContract({
     abi: testSwapAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link testSwapAbi}__ and `functionName` set to `"testSwap"`
  */
 export const useWriteTestSwapTestSwap = /*#__PURE__*/ createUseWriteContract({
   abi: testSwapAbi,
-  functionName: 'testSwap',
-})
+  functionName: "testSwap",
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testSwapAbi}__
  */
 export const useSimulateTestSwap = /*#__PURE__*/ createUseSimulateContract({
   abi: testSwapAbi,
-})
+});
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testSwapAbi}__ and `functionName` set to `"swapCallback"`
@@ -7757,8 +7759,8 @@ export const useSimulateTestSwap = /*#__PURE__*/ createUseSimulateContract({
 export const useSimulateTestSwapSwapCallback =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testSwapAbi,
-    functionName: 'swapCallback',
-  })
+    functionName: "swapCallback",
+  });
 
 /**
  * Wraps __{@link useSimulateContract}__ with `abi` set to __{@link testSwapAbi}__ and `functionName` set to `"testSwap"`
@@ -7766,5 +7768,5 @@ export const useSimulateTestSwapSwapCallback =
 export const useSimulateTestSwapTestSwap =
   /*#__PURE__*/ createUseSimulateContract({
     abi: testSwapAbi,
-    functionName: 'testSwap',
-  })
+    functionName: "testSwap",
+  });

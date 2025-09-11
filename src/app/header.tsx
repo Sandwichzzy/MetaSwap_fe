@@ -24,6 +24,7 @@ export default function Header() {
       label: "Pool",
       href: "/pool",
     },
+    { label: "Faucet", href: "/faucet" },
   ];
 
   const isActive = (href: string) => pathname === href;
