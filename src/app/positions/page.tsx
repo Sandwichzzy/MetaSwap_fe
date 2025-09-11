@@ -14,7 +14,13 @@ import {
 } from "antd";
 import type { TableProps } from "antd";
 import AddPositionModal from "@/components/AddPositionModal";
-import { useReadPositionManagerGetAllPositions } from "@/utils/contracts";
+import {
+  useReadPositionManagerGetAllPositions,
+  useWriteErc20Approve,
+  useWritePositionManagerMint,
+  useWritePositionManagerBurn,
+  useWritePositionManagerCollect,
+} from "@/utils/contracts";
 import { getContractAddress } from "@/utils/common";
 
 const { Title } = Typography;
@@ -36,7 +42,7 @@ interface PositionData {
 }
 
 const PositionsPageTable = () => {
-  const { isConnected } = useAccount();
+  const { address, isConnected } = useAccount();
   const [openAddPositionModal, setOpenAddPositionModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -45,6 +51,13 @@ const PositionsPageTable = () => {
   const { data = [], refetch } = useReadPositionManagerGetAllPositions({
     address: getContractAddress("PositionManager"),
   });
+
+  const { writeContractAsync } = useWritePositionManagerMint();
+  const { writeContractAsync: writeErc20Approve } = useWriteErc20Approve();
+  const { writeContractAsync: writePositionManagerBurn } =
+    useWritePositionManagerBurn();
+  const { writeContractAsync: writePositionManagerCollect } =
+    useWritePositionManagerCollect();
 
   const columns: TableProps<PositionData>["columns"] = [
     {
@@ -163,22 +176,48 @@ const PositionsPageTable = () => {
       key: "actions",
       width: 150,
       fixed: "right",
-      render: () => (
+      render: (_, item) => (
         <Space size="small">
-          <Button
-            type="link"
-            className="p-0 h-auto text-blue-600 hover:text-blue-800"
-            onClick={() => message.info("Remove functionality")}
-          >
-            Remove
-          </Button>
-          <Button
-            type="link"
-            className="p-0 h-auto text-blue-600 hover:text-blue-800"
-            onClick={() => message.info("Collect functionality")}
-          >
-            Collect
-          </Button>
+          {item.liquidity > 0 && (
+            <Button
+              type="link"
+              className="p-0 h-auto text-blue-600 hover:text-blue-800"
+              onClick={async () => {
+                try {
+                  await writePositionManagerBurn({
+                    address: getContractAddress("PositionManager"),
+                    args: [item.id],
+                  });
+                  refetch();
+                  message.success("Remove Success");
+                } catch (error: any) {
+                  message.error(error.message);
+                }
+              }}
+            >
+              Remove
+            </Button>
+          )}
+          {(item.tokensOwed0 > 0 || item.tokensOwed1 > 0) && (
+            <Button
+              type="link"
+              className="p-0 h-auto text-blue-600 hover:text-blue-800"
+              onClick={async () => {
+                try {
+                  await writePositionManagerCollect({
+                    address: getContractAddress("PositionManager"),
+                    args: [item.id, address as `0x${string}`],
+                  });
+                  refetch();
+                  message.success("Collect Success");
+                } catch (error: any) {
+                  message.error(error.message);
+                }
+              }}
+            >
+              Collect
+            </Button>
+          )}
         </Space>
       ),
     },
@@ -264,9 +303,42 @@ const PositionsPageTable = () => {
           onCancel={() => setOpenAddPositionModal(false)}
           onCreatePosition={async (createParams) => {
             console.log("get createParams", createParams);
+            if (address === undefined) {
+              message.error("Please connect wallet first");
+              return;
+            }
             setLoading(true);
             setOpenAddPositionModal(false);
             try {
+              await writeErc20Approve({
+                address: createParams.token0,
+                args: [
+                  getContractAddress("PositionManager"),
+                  createParams.amount0Desired,
+                ],
+              });
+              await writeErc20Approve({
+                address: createParams.token1,
+                args: [
+                  getContractAddress("PositionManager"),
+                  createParams.amount1Desired,
+                ],
+              });
+              await writeContractAsync({
+                address: getContractAddress("PositionManager"),
+                args: [
+                  {
+                    token0: createParams.token0,
+                    token1: createParams.token1,
+                    index: createParams.index,
+                    amount0Desired: createParams.amount0Desired,
+                    amount1Desired: createParams.amount1Desired,
+                    recipient: address as `0x${string}`,
+                    deadline: createParams.deadline,
+                  },
+                ],
+              });
+              refetch();
               // Position Manager write
               message.success("Add Position Success");
             } catch (error: any) {

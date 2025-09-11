@@ -28,6 +28,10 @@ export default function AddPoolModal(props: AddPoolModalProps) {
       okText="Create"
       onOk={() => {
         form.validateFields().then((values) => {
+          if (values.token0 >= values.token1) {
+            message.error("Token0 must be less than Token1");
+            return;
+          }
           onCreatePool({
             ...values,
             sqrtPriceX96: parsePriceToSqrtPriceX96(values.price),

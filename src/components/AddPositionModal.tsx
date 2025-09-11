@@ -1,13 +1,14 @@
 import { Modal, Form, Input, InputNumber, message } from "antd";
+import { getContractAddress } from "@/utils/common";
 
 interface CreatePositionParams {
-  token0: string;
-  token1: string;
+  token0: `0x${string}`;
+  token1: `0x${string}`;
   index: number;
-  amount0Desired: BigInt;
-  amount1Desired: BigInt;
+  amount0Desired: bigint;
+  amount1Desired: bigint;
   recipient: string;
-  deadline: BigInt;
+  deadline: bigint;
 }
 
 interface AddPositionModalProps {
@@ -41,8 +42,8 @@ export default function AddPositionModal(props: AddPositionModalProps) {
         layout="vertical"
         form={form}
         initialValues={{
-          token0: "0x0000000000000000000000000000000000000000",
-          token1: "0x1111111111111111111111111111111111111111",
+          token0: getContractAddress("DebugTokenA"),
+          token1: getContractAddress("DebugTokenB"),
           index: 0,
           amount0Desired: "1000000000000000000",
           amount1Desired: "1000000000000000000",
